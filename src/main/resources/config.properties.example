@@ -1,8 +1,11 @@
-# Modalita persistenza: JDBC | FS | DEMO
+# Modalita persistenza: JDBC | FILESYSTEM | DEMO
 persistence.type=DEMO
 
 # Modalita interfaccia: JAVAFX | CLI
 view.type=JAVAFX
+
+# Directory dati CSV (usata solo in modalita FILESYSTEM)
+fs.data.dir=data
 
 # Credenziali MySQL (usate solo in modalita JDBC)
 db.url=jdbc:mysql://localhost:3306/studyhub
