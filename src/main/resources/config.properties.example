@@ -1,0 +1,10 @@
+# Modalita persistenza: JDBC | FS | DEMO
+persistence.type=DEMO
+
+# Modalita interfaccia: JAVAFX | CLI
+view.type=JAVAFX
+
+# Credenziali MySQL (usate solo in modalita JDBC)
+db.url=jdbc:mysql://localhost:3306/studyhub
+db.user=root
+db.password=INSERISCI_LA_TUA_PASSWORD
