@@ -17,7 +17,7 @@
         <junit.version>5.10.2</junit.version>
         <mysql.version>9.2.0</mysql.version>
 
-        <sonar.organization>davideviolaa</sonar.organization>
+        <sonar.organization>davideviolaa-1</sonar.organization>
         <sonar.projectKey>davideviolaa_studyhub</sonar.projectKey>
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
         <sonar.coverage.jacoco.xmlReportPaths>${project.build.directory}/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
