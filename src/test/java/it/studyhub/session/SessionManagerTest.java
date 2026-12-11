@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -49,5 +50,17 @@ class SessionManagerTest {
         assertFalse(manager.sessioneValida(sessioneStudente.getSessionId()));
         assertNull(manager.getSessione(sessioneStudente.getSessionId()));
         assertTrue(manager.sessioneValida(sessioneGestore.getSessionId()));
+        assertNotNull(sessioneGestore.getDataCreazione());
+
+        // SessionId nullo, vuoto o inesistente
+        assertNull(manager.getSessione(null));
+        assertNull(manager.getSessione(" "));
+        assertFalse(manager.sessioneValida("inesistente"));
+        manager.chiudiSessione(null);
+        manager.chiudiSessione("inesistente");
+
+        // Disattivazione utente rende la sessione non valida
+        gestore.setAttivo(false);
+        assertFalse(manager.sessioneValida(sessioneGestore.getSessionId()));
     }
 }

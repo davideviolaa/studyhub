@@ -17,6 +17,7 @@ import java.time.LocalTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -89,5 +90,16 @@ class PrenotazioneDecoratorTest {
         prenotazione.azzeraPersonalizzazioni();
         assertEquals(8.00, prenotazione.getImportoTotale());
         assertTrue(buonoAlto.isUtilizzabile());
+    }
+
+    @Test
+    void prenotazioneApplicaServizioOrarioERifiutaDurataNonValida() {
+        prenotazione.applicaServizioExtra(tabletOrario);
+        assertEquals(14.00, prenotazione.calcolaImportoTotale());
+        assertTrue(prenotazione.getDescrizioneRiepilogo().contains("4h"));
+
+        PrenotazioneComponent base = new PrenotazioneBase(prenotazione);
+        assertThrows(IllegalArgumentException.class,
+                () -> new ServizioExtraOrarioDecorator(base, tabletOrario, 0));
     }
 }
