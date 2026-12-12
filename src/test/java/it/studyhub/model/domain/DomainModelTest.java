@@ -23,6 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * Test di unita' completi sulle regole di business, validazioni ed edge case
  * di tutte le Entity di dominio di StudyHub.
+ *
+ * @author Davide Viola
  */
 class DomainModelTest {
 

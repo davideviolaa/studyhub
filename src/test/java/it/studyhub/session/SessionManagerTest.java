@@ -15,6 +15,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Test di unita' per il Singleton SessionManager e la gestione multi-utente di Sessione.
+ *
+ * @author Davide Viola
  */
 class SessionManagerTest {
 

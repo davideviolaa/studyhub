@@ -39,6 +39,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Test di integrazione sulla persistenza FileSystem (CSV) e su CsvUtils.
+ *
+ * @author Davide Viola
  */
 class FileSystemDAOTest {
 

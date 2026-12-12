@@ -13,6 +13,8 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 
 /**
  * Test di unita' per il Design Pattern GoF Observer (modello Pull thread-safe).
+ *
+ * @author Davide Viola
  */
 class PrenotazioneEventManagerTest {
 

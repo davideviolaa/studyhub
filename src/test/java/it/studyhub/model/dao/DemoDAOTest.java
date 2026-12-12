@@ -29,6 +29,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Test di integrazione sui DAO in-memory (DEMO), sul DemoDataSeeder e sul pattern DAOFactory.
+ *
+ * @author Davide Viola
  */
 class DemoDAOTest {
 

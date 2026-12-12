@@ -47,6 +47,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * Test di integrazione JDBC su H2 in modalita' MySQL, validando schema.sql, seed.sql,
  * DBConnectionManager Singleton e tutti i 4 Jdbc*DAO.
+ *
+ * @author Davide Viola
  */
 class JdbcDAOTest {
 
