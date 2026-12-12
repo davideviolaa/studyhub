@@ -9,10 +9,12 @@ import it.studyhub.model.dao.factory.FileSystemDAOFactory;
 import it.studyhub.model.dao.fs.CsvUtils;
 import it.studyhub.model.domain.AulaStudio;
 import it.studyhub.model.domain.CodiceSconto;
+import it.studyhub.model.domain.Comunicazione;
 import it.studyhub.model.domain.FasciaOraria;
 import it.studyhub.model.domain.Gestore;
 import it.studyhub.model.domain.Postazione;
 import it.studyhub.model.domain.Prenotazione;
+import it.studyhub.model.domain.Recensione;
 import it.studyhub.model.domain.Studente;
 import it.studyhub.model.domain.Utente;
 import it.studyhub.model.domain.enumerations.StatoPrenotazione;
@@ -26,6 +28,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
@@ -55,6 +59,8 @@ class FileSystemDAOTest {
     private AulaStudioDAO aulaDAO;
     private CodiceScontoDAO codiceScontoDAO;
     private PrenotazioneDAO prenotazioneDAO;
+    private RecensioneDAO recensioneDAO;
+    private ComunicazioneDAO comunicazioneDAO;
 
     @BeforeEach
     void setUp() {
@@ -67,6 +73,8 @@ class FileSystemDAOTest {
         aulaDAO = factory.createAulaStudioDAO();
         codiceScontoDAO = factory.createCodiceScontoDAO();
         prenotazioneDAO = factory.createPrenotazioneDAO();
+        recensioneDAO = factory.createRecensioneDAO();
+        comunicazioneDAO = factory.createComunicazioneDAO();
     }
 
     @AfterEach
@@ -190,5 +198,35 @@ class FileSystemDAOTest {
                 "header\nBAD;BUONO;INVALIDO;2.0;;2027-01-01;true\n",
                 StandardCharsets.UTF_8);
         assertThrows(DAOException.class, () -> codiceScontoDAO.findByCodice("BAD"));
+    }
+
+    @Test
+    void fsRecensioneEComunicazioneDAOPersistonoSuCsv() {
+        DemoDataSeeder.seed(utenteDAO, aulaDAO, codiceScontoDAO);
+        Studente mario = (Studente) utenteDAO.findByEmail(EMAIL_MARIO);
+        Gestore laura = (Gestore) utenteDAO.findByEmail("laura.bianchi@studyhub.it");
+        AulaStudio aula = aulaDAO.findByCodice(CODICE_TV1);
+
+        Prenotazione p = new Prenotazione(mario, aula, aula.getPostazioni().getFirst(),
+                LocalDate.of(2026, 8, 22), aula.getFasceOrarie().getFirst());
+        String codice = p.attivaEGeneraCodice();
+        prenotazioneDAO.save(p);
+
+        Recensione rec = new Recensione(5, "Ottima", LocalDate.of(2026, 8, 23), mario, aula, p);
+        recensioneDAO.save(rec);
+        assertTrue(recensioneDAO.existsByPrenotazione(codice));
+        assertFalse(recensioneDAO.existsByPrenotazione(" "));
+        assertEquals(1, recensioneDAO.findByAula(CODICE_TV1).size());
+        assertTrue(recensioneDAO.findByAula(" ").isEmpty());
+
+        Comunicazione comAula = new Comunicazione("Avviso", "Testo", "INFO",
+                LocalDateTime.now(ZoneId.systemDefault()), laura, aula);
+        Comunicazione comGlob = new Comunicazione("Globale", "Testo2", "INFO",
+                LocalDateTime.now(ZoneId.systemDefault()), laura, null);
+        comunicazioneDAO.save(comAula);
+        comunicazioneDAO.save(comGlob);
+        assertEquals(2, comunicazioneDAO.findAll().size());
+        assertEquals(1, comunicazioneDAO.findByAula(CODICE_TV1).size());
+        assertTrue(comunicazioneDAO.findByAula("").isEmpty());
     }
 }

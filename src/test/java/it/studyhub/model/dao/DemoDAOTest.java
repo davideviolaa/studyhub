@@ -6,9 +6,12 @@ import it.studyhub.model.dao.factory.DAOFactory;
 import it.studyhub.model.dao.factory.DemoDAOFactory;
 import it.studyhub.model.domain.AulaStudio;
 import it.studyhub.model.domain.CodiceSconto;
+import it.studyhub.model.domain.Comunicazione;
 import it.studyhub.model.domain.FasciaOraria;
+import it.studyhub.model.domain.Gestore;
 import it.studyhub.model.domain.Postazione;
 import it.studyhub.model.domain.Prenotazione;
+import it.studyhub.model.domain.Recensione;
 import it.studyhub.model.domain.Studente;
 import it.studyhub.model.domain.Utente;
 import it.studyhub.model.domain.enumerations.StatoPrenotazione;
@@ -17,6 +20,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -132,5 +137,31 @@ class DemoDAOTest {
         assertEquals(9.0, completata.getImportoTotale());
         List<Prenotazione> elenco = prenotazioneDAO.findByStudente(MATRICOLA_MARIO);
         assertEquals(1, elenco.size());
+    }
+
+    @Test
+    void demoRecensioneEComunicazioneDAOSupportanoQueryECasiVuoti() {
+        RecensioneDAO recensioneDAO = factory.createRecensioneDAO();
+        ComunicazioneDAO comunicazioneDAO = factory.createComunicazioneDAO();
+        Studente mario = (Studente) factory.createUtenteDAO().findByEmail(EMAIL_MARIO);
+        Gestore laura = (Gestore) factory.createUtenteDAO().findByEmail("laura.bianchi@studyhub.it");
+        AulaStudio aula = factory.createAulaStudioDAO().findByCodice(CODICE_TV1);
+
+        Prenotazione p = new Prenotazione(mario, aula, aula.getPostazioni().getFirst(),
+                LocalDate.of(2026, 7, 16), aula.getFasceOrarie().getFirst());
+        String codice = p.attivaEGeneraCodice();
+
+        recensioneDAO.save(new Recensione(5, "Eccellente", LocalDate.of(2026, 7, 17), mario, aula, p));
+        assertTrue(recensioneDAO.existsByPrenotazione(codice));
+        assertFalse(recensioneDAO.existsByPrenotazione(" "));
+        assertEquals(1, recensioneDAO.findByAula(CODICE_TV1).size());
+        assertTrue(recensioneDAO.findByAula(null).isEmpty());
+
+        LocalDateTime now = LocalDateTime.now(ZoneId.systemDefault());
+        comunicazioneDAO.save(new Comunicazione("Avviso", "Testo", "INFO", now, laura, aula));
+        comunicazioneDAO.save(new Comunicazione("Globale", "Testo2", "INFO", now, laura, null));
+        assertEquals(2, comunicazioneDAO.findAll().size());
+        assertEquals(1, comunicazioneDAO.findByAula(CODICE_TV1).size());
+        assertTrue(comunicazioneDAO.findByAula(" ").isEmpty());
     }
 }

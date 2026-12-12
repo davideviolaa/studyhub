@@ -96,3 +96,25 @@ CREATE TABLE IF NOT EXISTS prenotazione_servizi_extra (
     FOREIGN KEY (id_bozza) REFERENCES prenotazioni(id_bozza) ON DELETE CASCADE,
     FOREIGN KEY (codice_aula, codice_servizio) REFERENCES servizi_extra(codice_aula, codice_servizio)
 );
+
+CREATE TABLE IF NOT EXISTS recensioni (
+    codice_prenotazione VARCHAR(32) PRIMARY KEY,
+    codice_aula VARCHAR(32) NOT NULL,
+    punteggio INT NOT NULL,
+    commento TEXT,
+    data_pubblicazione DATE NOT NULL,
+    FOREIGN KEY (codice_prenotazione) REFERENCES prenotazioni(codice_univoco) ON DELETE CASCADE,
+    FOREIGN KEY (codice_aula) REFERENCES aule_studio(codice_aula) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS comunicazioni (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email_mittente VARCHAR(120) NOT NULL,
+    codice_aula VARCHAR(32),
+    tipologia_avviso VARCHAR(40) NOT NULL,
+    oggetto VARCHAR(160) NOT NULL,
+    testo_messaggio TEXT NOT NULL,
+    data_invio TIMESTAMP NOT NULL,
+    FOREIGN KEY (email_mittente) REFERENCES utenti(email),
+    FOREIGN KEY (codice_aula) REFERENCES aule_studio(codice_aula) ON DELETE SET NULL
+);

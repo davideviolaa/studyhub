@@ -4,7 +4,9 @@ import it.studyhub.config.AppConfig;
 import it.studyhub.config.PersistenceMode;
 import it.studyhub.model.dao.AulaStudioDAO;
 import it.studyhub.model.dao.CodiceScontoDAO;
+import it.studyhub.model.dao.ComunicazioneDAO;
 import it.studyhub.model.dao.PrenotazioneDAO;
+import it.studyhub.model.dao.RecensioneDAO;
 import it.studyhub.model.dao.UtenteDAO;
 
 import java.util.Objects;
@@ -56,4 +58,8 @@ public abstract class DAOFactory {
     public abstract PrenotazioneDAO createPrenotazioneDAO();
 
     public abstract CodiceScontoDAO createCodiceScontoDAO();
+
+    public abstract RecensioneDAO createRecensioneDAO();
+
+    public abstract ComunicazioneDAO createComunicazioneDAO();
 }

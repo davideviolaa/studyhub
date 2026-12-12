@@ -3,11 +3,15 @@ package it.studyhub.model.dao.factory;
 import it.studyhub.config.AppConfig;
 import it.studyhub.model.dao.AulaStudioDAO;
 import it.studyhub.model.dao.CodiceScontoDAO;
+import it.studyhub.model.dao.ComunicazioneDAO;
 import it.studyhub.model.dao.PrenotazioneDAO;
+import it.studyhub.model.dao.RecensioneDAO;
 import it.studyhub.model.dao.UtenteDAO;
 import it.studyhub.model.dao.fs.FsAulaStudioDAO;
 import it.studyhub.model.dao.fs.FsCodiceScontoDAO;
+import it.studyhub.model.dao.fs.FsComunicazioneDAO;
 import it.studyhub.model.dao.fs.FsPrenotazioneDAO;
+import it.studyhub.model.dao.fs.FsRecensioneDAO;
 import it.studyhub.model.dao.fs.FsUtenteDAO;
 
 import java.nio.file.Path;
@@ -46,5 +50,15 @@ public class FileSystemDAOFactory extends DAOFactory {
     @Override
     public CodiceScontoDAO createCodiceScontoDAO() {
         return new FsCodiceScontoDAO(dataDir);
+    }
+
+    @Override
+    public RecensioneDAO createRecensioneDAO() {
+        return new FsRecensioneDAO(dataDir, createPrenotazioneDAO());
+    }
+
+    @Override
+    public ComunicazioneDAO createComunicazioneDAO() {
+        return new FsComunicazioneDAO(dataDir, createUtenteDAO(), createAulaStudioDAO());
     }
 }

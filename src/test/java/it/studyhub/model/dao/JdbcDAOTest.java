@@ -8,10 +8,12 @@ import it.studyhub.model.dao.factory.JdbcDAOFactory;
 import it.studyhub.model.dao.jdbc.DBConnectionManager;
 import it.studyhub.model.domain.AulaStudio;
 import it.studyhub.model.domain.CodiceSconto;
+import it.studyhub.model.domain.Comunicazione;
 import it.studyhub.model.domain.FasciaOraria;
 import it.studyhub.model.domain.Gestore;
 import it.studyhub.model.domain.Postazione;
 import it.studyhub.model.domain.Prenotazione;
+import it.studyhub.model.domain.Recensione;
 import it.studyhub.model.domain.ServizioExtra;
 import it.studyhub.model.domain.Studente;
 import it.studyhub.model.domain.Utente;
@@ -30,7 +32,9 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.UUID;
 
@@ -60,6 +64,8 @@ class JdbcDAOTest {
     private AulaStudioDAO aulaDAO;
     private CodiceScontoDAO codiceScontoDAO;
     private PrenotazioneDAO prenotazioneDAO;
+    private RecensioneDAO recensioneDAO;
+    private ComunicazioneDAO comunicazioneDAO;
 
     @BeforeEach
     void setUp() throws IOException, SQLException {
@@ -81,6 +87,8 @@ class JdbcDAOTest {
         aulaDAO = factory.createAulaStudioDAO();
         codiceScontoDAO = factory.createCodiceScontoDAO();
         prenotazioneDAO = factory.createPrenotazioneDAO();
+        recensioneDAO = factory.createRecensioneDAO();
+        comunicazioneDAO = factory.createComunicazioneDAO();
     }
 
     @AfterEach
@@ -203,6 +211,35 @@ class JdbcDAOTest {
 
         AppConfig.getInstance().setDbConfig("jdbc:invalid-driver://localhost/none", "sa", "");
         assertThrows(DAOException.class, cm::getConnection);
+    }
+
+    @Test
+    void jdbcRecensioneEComunicazioneDAOPersistonoSuSql() {
+        Studente mario = (Studente) utenteDAO.findByEmail(EMAIL_MARIO);
+        Gestore laura = (Gestore) utenteDAO.findByEmail("laura.bianchi@studyhub.it");
+        AulaStudio aula = aulaDAO.findByCodice(CODICE_TV1);
+
+        Prenotazione p = new Prenotazione(mario, aula, aula.getPostazioni().getFirst(),
+                LocalDate.of(2026, 9, 15), aula.getFasceOrarie().getFirst());
+        String codice = p.attivaEGeneraCodice();
+        prenotazioneDAO.save(p);
+
+        Recensione rec = new Recensione(4, "Molto comoda", LocalDate.of(2026, 9, 16), mario, aula, p);
+        recensioneDAO.save(rec);
+        assertTrue(recensioneDAO.existsByPrenotazione(codice));
+        assertFalse(recensioneDAO.existsByPrenotazione(" "));
+        assertEquals(1, recensioneDAO.findByAula(CODICE_TV1).size());
+        assertTrue(recensioneDAO.findByAula(null).isEmpty());
+
+        Comunicazione comAula = new Comunicazione("Avviso", "Chiusura", "AVVISO",
+                LocalDateTime.now(ZoneId.systemDefault()), laura, aula);
+        Comunicazione comGlob = new Comunicazione("Generale", "Orari", "INFO",
+                LocalDateTime.now(ZoneId.systemDefault()), laura, null);
+        comunicazioneDAO.save(comAula);
+        comunicazioneDAO.save(comGlob);
+        assertEquals(2, comunicazioneDAO.findAll().size());
+        assertEquals(1, comunicazioneDAO.findByAula(CODICE_TV1).size());
+        assertTrue(comunicazioneDAO.findByAula(" ").isEmpty());
     }
 
     @Test
