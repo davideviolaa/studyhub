@@ -109,4 +109,17 @@ public final class AppConfig {
         Objects.requireNonNull(mode, "UiMode non puo' essere null");
         properties.setProperty(KEY_VIEW_TYPE, mode.name());
     }
+
+    public void setFsDataDir(String fsDataDir) {
+        Objects.requireNonNull(fsDataDir, "La directory dati FileSystem non puo' essere null");
+        properties.setProperty(KEY_FS_DATA_DIR, fsDataDir.trim());
+    }
+
+    public void setDbConfig(String dbUrl, String dbUser, String dbPassword) {
+        Objects.requireNonNull(dbUrl, "L'URL del database non puo' essere null");
+        Objects.requireNonNull(dbUser, "L'utente del database non puo' essere null");
+        properties.setProperty(KEY_DB_URL, dbUrl.trim());
+        properties.setProperty(KEY_DB_USER, dbUser.trim());
+        properties.setProperty(KEY_DB_PASSWORD, dbPassword != null ? dbPassword : "");
+    }
 }

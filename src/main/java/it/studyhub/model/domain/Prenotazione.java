@@ -57,8 +57,11 @@ public class Prenotazione {
         this.fasciaOraria = builder.fasciaOraria;
         this.stato = builder.stato;
         this.timestampCreazione = builder.timestampCreazione;
-        this.serviziExtra = new ArrayList<>();
-        this.importoTotale = calcolaImportoBase();
+        this.serviziExtra = new ArrayList<>(builder.serviziExtra);
+        this.codiceSconto = builder.codiceSconto;
+        this.importoTotale = builder.importoTotaleOverride != null
+                ? builder.importoTotaleOverride
+                : calcolaImportoTotale();
     }
 
     public static Builder builder(Studente studente, AulaStudio aulaStudio, Postazione postazione,
@@ -79,6 +82,9 @@ public class Prenotazione {
         private final Postazione postazione;
         private final LocalDate dataSessione;
         private final FasciaOraria fasciaOraria;
+        private final List<ServizioExtra> serviziExtra = new ArrayList<>();
+        private CodiceSconto codiceSconto;
+        private Double importoTotaleOverride;
         private StatoPrenotazione stato;
         private LocalDateTime timestampCreazione;
 
@@ -101,6 +107,31 @@ public class Prenotazione {
 
         public Builder codiceUnivoco(String codiceUnivoco) {
             this.codiceUnivoco = (codiceUnivoco == null || codiceUnivoco.isBlank()) ? null : codiceUnivoco.trim();
+            return this;
+        }
+
+        public Builder serviziExtra(List<ServizioExtra> servizi) {
+            this.serviziExtra.clear();
+            if (servizi != null) {
+                for (ServizioExtra servizio : servizi) {
+                    if (servizio != null && !this.serviziExtra.contains(servizio)) {
+                        this.serviziExtra.add(servizio);
+                    }
+                }
+            }
+            return this;
+        }
+
+        public Builder codiceSconto(CodiceSconto codiceSconto) {
+            this.codiceSconto = codiceSconto;
+            return this;
+        }
+
+        public Builder importoTotale(double importoTotale) {
+            if (importoTotale < 0.0) {
+                throw new IllegalArgumentException("L'importo totale non puo' essere negativo");
+            }
+            this.importoTotaleOverride = Math.round(importoTotale * 100.0) / 100.0;
             return this;
         }
 
