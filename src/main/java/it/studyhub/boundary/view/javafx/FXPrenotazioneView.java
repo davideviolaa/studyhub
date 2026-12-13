@@ -361,8 +361,8 @@ public class FXPrenotazioneView extends AbstractFxView implements PrenotazioneVi
             paypalEmailField.setText(sessione.email());
         }
         dataPicker.setValue(LocalDate.now(ZoneId.systemDefault()));
-        popolaComboBox(metodoPagamentoCombo, List.of(METODO_CARTA, METODO_PAYPAL));
         metodoPagamentoCombo.valueProperty().addListener((_, _, nuovoMetodo) -> aggiornaSezionePagamento(nuovoMetodo));
+        popolaComboBox(metodoPagamentoCombo, List.of(METODO_CARTA, METODO_PAYPAL));
         aggiornaSezionePagamento(METODO_CARTA);
         auleListView.getSelectionModel().selectedIndexProperty().addListener((_, _, newV) -> {
             int idx = newV.intValue();
