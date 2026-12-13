@@ -40,7 +40,7 @@ public class ApplicaCodiceScontoController {
         LocalDate oggi = LocalDate.now(ZoneId.systemDefault());
         if (codiceSconto == null || !codiceSconto.isValidoPer(oggi, studente)) {
             throw new CodiceScontoNonValidoException(
-                    "Codice sconto inesistente, scaduto, gia' utilizzato o non applicabile alla tua universita'");
+                    "Codice sconto inesistente, scaduto o gia' utilizzato");
         }
 
         bozza.applicaCodiceSconto(codiceSconto);

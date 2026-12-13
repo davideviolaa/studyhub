@@ -108,11 +108,9 @@ public class CliLoginView implements LoginView {
     private void eseguiRegistrazione() {
         String nome = io.readLine("Nome: ");
         String cognome = io.readLine("Cognome: ");
-        String email = io.readLine("Email istituzionale: ");
+        String email = io.readLine("Email: ");
         String password = io.readLine("Password (min 6 caratteri): ");
-        String matricola = io.readLine("Matricola: ");
-        String universita = io.readLine("Universita': ");
-        RegistrazioneBean bean = new RegistrazioneBean(nome, cognome, email, password, matricola, universita);
+        RegistrazioneBean bean = new RegistrazioneBean(nome, cognome, email, password);
         try {
             registrazioneController.registraNuovoStudente(bean);
             io.println("[OK] Registrazione completata! Ora puoi effettuare l'accesso.");

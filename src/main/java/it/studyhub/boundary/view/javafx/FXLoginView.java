@@ -40,10 +40,6 @@ public class FXLoginView extends AbstractFxView implements LoginView {
     @FXML
     private PasswordField regPasswordField;
     @FXML
-    private TextField regMatricolaField;
-    @FXML
-    private TextField regUniversitaField;
-    @FXML
     private Label regFeedbackLabel;
 
     public FXLoginView(Stage stage) {
@@ -112,8 +108,6 @@ public class FXLoginView extends AbstractFxView implements LoginView {
                 regNomeField.getText(),
                 regCognomeField.getText(),
                 regEmailField.getText(),
-                regPasswordField.getText(),
-                regMatricolaField.getText(),
-                regUniversitaField.getText()));
+                regPasswordField.getText()));
     }
 }

@@ -18,25 +18,20 @@ public class RegistrazioneController {
         bean.validaSintassi();
 
         UtenteDAO utenteDAO = DAOFactory.getInstance().createUtenteDAO();
-        verificaUnicitaEmailEMatricola(utenteDAO, bean.email(), bean.matricola());
+        verificaUnicitaEmail(utenteDAO, bean.email());
 
         Studente nuovoStudente = new Studente(
                 bean.nome(),
                 bean.cognome(),
                 bean.email(),
-                bean.password(),
-                bean.matricola(),
-                bean.universita());
+                bean.password());
         utenteDAO.save(nuovoStudente);
     }
 
-    private static void verificaUnicitaEmailEMatricola(UtenteDAO utenteDAO, String email, String matricola)
+    private static void verificaUnicitaEmail(UtenteDAO utenteDAO, String email)
             throws ValidazioneException {
         if (utenteDAO.findByEmail(email) != null) {
             throw new ValidazioneException("Esiste gia' un account registrato con l'email: " + email);
-        }
-        if (utenteDAO.existsByMatricola(matricola)) {
-            throw new ValidazioneException("Esiste gia' uno studente registrato con la matricola: " + matricola);
         }
     }
 }

@@ -52,22 +52,6 @@ public class FsUtenteDAO implements UtenteDAO {
     }
 
     @Override
-    public boolean existsByMatricola(String matricola) {
-        if (matricola == null || matricola.isBlank()) {
-            return false;
-        }
-        String target = matricola.trim();
-        for (String[] row : CsvUtils.readRows(utentiFile)) {
-            if (row.length >= MIN_COLUMNS
-                    && Studente.RUOLO.equalsIgnoreCase(row[COL_RUOLO])
-                    && row[COL_IDENTIFICATIVO].trim().equalsIgnoreCase(target)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
     public List<Studente> findAllStudenti() {
         List<Studente> studenti = new ArrayList<>();
         for (String[] row : CsvUtils.readRows(utentiFile)) {
@@ -104,8 +88,7 @@ public class FsUtenteDAO implements UtenteDAO {
         String ruolo = row[COL_RUOLO].trim().toUpperCase(Locale.ROOT);
         boolean attivo = Boolean.parseBoolean(row[COL_ATTIVO]);
         if (Studente.RUOLO.equals(ruolo)) {
-            return new Studente(row[COL_NOME], row[COL_COGNOME], row[COL_EMAIL], row[COL_PASSWORD],
-                    row[COL_IDENTIFICATIVO], row[COL_DETTAGLIO], attivo);
+            return new Studente(row[COL_NOME], row[COL_COGNOME], row[COL_EMAIL], row[COL_PASSWORD], attivo);
         }
         if (Gestore.RUOLO.equals(ruolo)) {
             return new Gestore(row[COL_NOME], row[COL_COGNOME], row[COL_EMAIL], row[COL_PASSWORD],
@@ -123,8 +106,8 @@ public class FsUtenteDAO implements UtenteDAO {
                     studente.getEmail(),
                     studente.getPassword(),
                     Boolean.toString(studente.isAttivo()),
-                    studente.getMatricola(),
-                    studente.getUniversita()
+                    "",
+                    ""
             };
         }
         if (utente instanceof Gestore gestore) {

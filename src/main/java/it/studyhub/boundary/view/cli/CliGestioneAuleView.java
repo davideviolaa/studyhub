@@ -199,7 +199,7 @@ public class CliGestioneAuleView implements GestioneAuleView {
                 }
             }
             List<EventoPrenotazione> eventi = AppContext.getInstance().getGestoreMonitorObserver().getEventiRicevuti();
-            io.println("Eventi recenti Observer: " + eventi.size());
+            io.println("Notifiche eventi recenti: " + eventi.size());
         } catch (StudyHubException e) {
             showError(e.getMessage());
         }

@@ -25,7 +25,7 @@
                     <padding>
                         <Insets top="14" right="4" bottom="8" left="4"/>
                     </padding>
-                    <Label text="Email istituzionale"/>
+                    <Label text="Email"/>
                     <TextField fx:id="emailField" promptText="mario.rossi@uniroma2.it"/>
                     <Label text="Password"/>
                     <PasswordField fx:id="passwordField" promptText="Inserisci la password"/>
@@ -35,16 +35,14 @@
                 </VBox>
             </Tab>
             <Tab text="Registrati come Studente">
-                <VBox spacing="8">
+                <VBox spacing="10">
                     <padding>
-                        <Insets top="12" right="4" bottom="8" left="4"/>
+                        <Insets top="14" right="4" bottom="8" left="4"/>
                     </padding>
                     <TextField fx:id="regNomeField" promptText="Nome"/>
                     <TextField fx:id="regCognomeField" promptText="Cognome"/>
-                    <TextField fx:id="regEmailField" promptText="Email istituzionale"/>
+                    <TextField fx:id="regEmailField" promptText="Email"/>
                     <PasswordField fx:id="regPasswordField" promptText="Password (min 6 caratteri)"/>
-                    <TextField fx:id="regMatricolaField" promptText="Matricola universitaria"/>
-                    <TextField fx:id="regUniversitaField" promptText="Universita' (es. Tor Vergata)"/>
                     <Button text="Crea Account Studente" maxWidth="Infinity" styleClass="primary-button"
                             onAction="#onRegistratiClick"/>
                     <Label fx:id="regFeedbackLabel" wrapText="true"/>

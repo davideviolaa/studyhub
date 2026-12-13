@@ -18,17 +18,15 @@ import java.util.Objects;
 public class FsCodiceScontoDAO implements CodiceScontoDAO {
 
     private static final String FILE_NAME = "codici_sconto.csv";
-    private static final String HEADER =
-            "codice;tipologia;tipoSconto;valoreSconto;universitaConvenzionata;dataScadenza;utilizzabile";
+    private static final String HEADER = "codice;tipologia;tipoSconto;valoreSconto;dataScadenza;utilizzabile";
 
     private static final int COL_CODICE = 0;
     private static final int COL_TIPOLOGIA = 1;
     private static final int COL_TIPO_SCONTO = 2;
     private static final int COL_VALORE = 3;
-    private static final int COL_UNIVERSITA = 4;
-    private static final int COL_SCADENZA = 5;
-    private static final int COL_UTILIZZABILE = 6;
-    private static final int MIN_COLUMNS = 7;
+    private static final int COL_SCADENZA = 4;
+    private static final int COL_UTILIZZABILE = 5;
+    private static final int MIN_COLUMNS = 6;
 
     private final Path codiciFile;
 
@@ -94,13 +92,11 @@ public class FsCodiceScontoDAO implements CodiceScontoDAO {
 
     private static CodiceSconto mapRow(String[] row) {
         try {
-            String universita = row[COL_UNIVERSITA].isBlank() ? null : row[COL_UNIVERSITA].trim();
             return new CodiceSconto(
                     row[COL_CODICE],
                     row[COL_TIPOLOGIA],
                     TipoSconto.valueOf(row[COL_TIPO_SCONTO].trim().toUpperCase(Locale.ROOT)),
                     Double.parseDouble(row[COL_VALORE].trim()),
-                    universita,
                     LocalDate.parse(row[COL_SCADENZA].trim()),
                     Boolean.parseBoolean(row[COL_UTILIZZABILE].trim())
             );
@@ -115,7 +111,6 @@ public class FsCodiceScontoDAO implements CodiceScontoDAO {
                 codiceSconto.getTipologia(),
                 codiceSconto.getTipoSconto().name(),
                 Double.toString(codiceSconto.getValoreSconto()),
-                codiceSconto.getUniversitaConvenzionata() != null ? codiceSconto.getUniversitaConvenzionata() : "",
                 codiceSconto.getDataScadenza().toString(),
                 Boolean.toString(codiceSconto.isUtilizzabile())
         };

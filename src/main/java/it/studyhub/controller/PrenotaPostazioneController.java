@@ -26,7 +26,6 @@ import it.studyhub.observer.PrenotazioneEventManager;
 import it.studyhub.observer.TipoEvento;
 import it.studyhub.session.Sessione;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.List;
@@ -59,14 +58,29 @@ public class PrenotaPostazioneController {
     public PrenotazioneBean verificaDisponibilitaEPreparaRiepilogo(String sessionId, PrenotazioneBean bean)
             throws SessioneNonValidaException, OperazioneNonConsentitaException,
             ValidazioneException, PostazioneNonDisponibileException {
+        return verificaDisponibilitaEPreparaRiepilogo(sessionId, bean, LocalDateTime.now(ZoneId.systemDefault()));
+    }
+
+    public PrenotazioneBean verificaDisponibilitaEPreparaRiepilogo(
+            String sessionId, PrenotazioneBean bean, LocalDateTime istanteCorrente)
+            throws SessioneNonValidaException, OperazioneNonConsentitaException,
+            ValidazioneException, PostazioneNonDisponibileException {
         Sessione sessione = SessionHelper.requireSessione(sessionId);
         Studente studente = SessionHelper.requireStudente(sessionId);
         if (bean == null) {
             throw new ValidazioneException("I parametri della prenotazione sono obbligatori");
         }
         bean.validaParametriSelezione();
-        if (bean.getDataSessione().isBefore(LocalDate.now(ZoneId.systemDefault()))) {
+        LocalDateTime riferimento = istanteCorrente != null
+                ? istanteCorrente
+                : LocalDateTime.now(ZoneId.systemDefault());
+        if (bean.getDataSessione().isBefore(riferimento.toLocalDate())) {
             throw new ValidazioneException("Non e' possibile prenotare una sessione in una data passata");
+        }
+        LocalDateTime fineSessione = LocalDateTime.of(bean.getDataSessione(), bean.getOraFine());
+        if (!fineSessione.isAfter(riferimento)) {
+            throw new ValidazioneException(
+                    "La fascia oraria selezionata per oggi e' gia' terminata: scegli una fascia successiva o un'altra data");
         }
 
         DAOFactory factory = DAOFactory.getInstance();

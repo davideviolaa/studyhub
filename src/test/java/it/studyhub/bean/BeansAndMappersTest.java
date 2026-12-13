@@ -53,17 +53,15 @@ class BeansAndMappersTest {
         assertThrows(ValidazioneException.class, emailInvalid::validaSintassi);
         assertThrows(ValidazioneException.class, passVuota::validaSintassi);
 
-        RegistrazioneBean regOk = new RegistrazioneBean("Mario", "Rossi", EMAIL_VALIDA, PASS_VALIDA, "0312345", "Tor Vergata");
+        RegistrazioneBean regOk = new RegistrazioneBean("Mario", "Rossi", EMAIL_VALIDA, PASS_VALIDA);
         assertDoesNotThrow(regOk::validaSintassi);
 
-        RegistrazioneBean regNoNome = new RegistrazioneBean(" ", "Rossi", EMAIL_VALIDA, PASS_VALIDA, "0312345", "Tor Vergata");
-        RegistrazioneBean regBadEmail = new RegistrazioneBean("Mario", "Rossi", "bad@", PASS_VALIDA, "0312345", "Tor Vergata");
-        RegistrazioneBean regShortPass = new RegistrazioneBean("Mario", "Rossi", EMAIL_VALIDA, "123", "0312345", "Tor Vergata");
-        RegistrazioneBean regNoUni = new RegistrazioneBean("Mario", "Rossi", EMAIL_VALIDA, PASS_VALIDA, "0312345", null);
+        RegistrazioneBean regNoNome = new RegistrazioneBean(" ", "Rossi", EMAIL_VALIDA, PASS_VALIDA);
+        RegistrazioneBean regBadEmail = new RegistrazioneBean("Mario", "Rossi", "bad@", PASS_VALIDA);
+        RegistrazioneBean regShortPass = new RegistrazioneBean("Mario", "Rossi", EMAIL_VALIDA, "123");
         assertThrows(ValidazioneException.class, regNoNome::validaSintassi);
         assertThrows(ValidazioneException.class, regBadEmail::validaSintassi);
         assertThrows(ValidazioneException.class, regShortPass::validaSintassi);
-        assertThrows(ValidazioneException.class, regNoUni::validaSintassi);
     }
 
     @Test
@@ -179,13 +177,13 @@ class BeansAndMappersTest {
 
     @Test
     void prenotazioneCodiceScontoESessioneMapperConvertonoCorrettamente() {
-        Studente studente = new Studente("Mario", "Rossi", EMAIL_VALIDA, PASS_VALIDA, "0312345", "Tor Vergata");
+        Studente studente = new Studente("Mario", "Rossi", EMAIL_VALIDA, PASS_VALIDA);
         AulaStudio aula = new AulaStudio(CODICE_AULA, "Aula TV", "Via Politecnico 1", 30, 2.0, List.of("Wi-Fi"));
         FasciaOraria fascia = new FasciaOraria(LocalTime.of(9, 0), LocalTime.of(13, 0), 1.0);
         Postazione postazione = new Postazione("A1", "Silenziosa", "Lampada");
         ServizioExtra extra = new ServizioExtra("EXT-MON", "Monitor", "24 pollici", 3.0, TipoTariffaServizio.FISSA);
         CodiceSconto sconto = new CodiceSconto("STUDY2", "BUONO", TipoSconto.IMPORTO_FISSO,
-                2.0, null, LocalDate.of(2027, 12, 31), true);
+                2.0, LocalDate.of(2027, 12, 31), true);
         aula.aggiungiOAggiornaFasciaOraria(fascia);
         aula.aggiungiOAggiornaPostazione(postazione);
         aula.aggiungiOAggiornaServizioExtra(extra);
@@ -222,7 +220,7 @@ class BeansAndMappersTest {
 
     @Test
     void codiceScontoMapperESessioneMapperGestisconoBeanESenzaSconto() {
-        Studente studente = new Studente("Mario", "Rossi", EMAIL_VALIDA, PASS_VALIDA, "0312345", "Tor Vergata");
+        Studente studente = new Studente("Mario", "Rossi", EMAIL_VALIDA, PASS_VALIDA);
         AulaStudio aula = new AulaStudio(CODICE_AULA, "Aula TV", "Via Politecnico 1", 30, 2.0, List.of("Wi-Fi"));
         FasciaOraria fascia = new FasciaOraria(LocalTime.of(9, 0), LocalTime.of(13, 0), 1.0);
         Postazione postazione = new Postazione("A1", "Silenziosa", "Lampada");
@@ -232,7 +230,7 @@ class BeansAndMappersTest {
         assertNull(bean.getCodiceScontoApplicato());
 
         CodiceSconto sconto = new CodiceSconto("TORV20", "CONVENZIONE", TipoSconto.PERCENTUALE,
-                20.0, "Tor Vergata", LocalDate.of(2027, 12, 31), true);
+                20.0, LocalDate.of(2027, 12, 31), true);
         CodiceScontoBean scontoBean = CodiceScontoMapper.toBean(sconto, 1.6, true);
         assertEquals("TORV20", scontoBean.codiceInserito());
         assertEquals("PERCENTUALE", scontoBean.tipoSconto());

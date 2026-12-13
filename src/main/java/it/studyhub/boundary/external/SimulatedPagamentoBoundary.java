@@ -16,7 +16,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public class SimulatedPagamentoBoundary implements APIPagamentoBoundary {
 
-    private static final String METODO_RIFIUTATO = "RIFIUTATA";
     private static final String PREFISSO_TOKEN_FALLITO = "FAIL";
 
     private final AtomicBoolean forzaRifiuto = new AtomicBoolean(false);
@@ -68,10 +67,6 @@ public class SimulatedPagamentoBoundary implements APIPagamentoBoundary {
 
     private boolean deveRifiutare(PagamentoBean bean) {
         if (forzaRifiuto.get()) {
-            return true;
-        }
-        if (bean.metodoPagamento() != null
-                && METODO_RIFIUTATO.equalsIgnoreCase(bean.metodoPagamento().trim())) {
             return true;
         }
         return bean.tokenTransazione() != null

@@ -151,6 +151,9 @@ public class FXGestionePrenotazioniView extends AbstractFxView implements Gestio
         }
         try {
             recensioneController.pubblicaRecensione(sid, new RecensioneBean(codicePrenotazione, voto, commento));
+            if (commentoField != null) {
+                commentoField.clear();
+            }
             registraMessaggio("Recensione pubblicata con successo!", statusLabel, STYLE_OK);
             return true;
         } catch (StudyHubException e) {

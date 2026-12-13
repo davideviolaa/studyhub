@@ -23,8 +23,6 @@ public class JdbcUtenteDAO implements UtenteDAO {
     private static final String SQL_FIND_BY_EMAIL =
             "SELECT email, ruolo, nome, cognome, password, attivo, codice_identificativo, dettaglio "
                     + "FROM utenti WHERE LOWER(email) = ?";
-    private static final String SQL_EXISTS_MATRICOLA =
-            "SELECT 1 FROM utenti WHERE ruolo = ? AND UPPER(codice_identificativo) = ?";
     private static final String SQL_FIND_ALL_STUDENTI =
             "SELECT email, ruolo, nome, cognome, password, attivo, codice_identificativo, dettaglio "
                     + "FROM utenti WHERE ruolo = ?";
@@ -54,23 +52,6 @@ public class JdbcUtenteDAO implements UtenteDAO {
             }
         } catch (SQLException e) {
             throw new DAOException("Errore JDBC durante la ricerca dell'utente per email", e);
-        }
-    }
-
-    @Override
-    public boolean existsByMatricola(String matricola) {
-        if (matricola == null || matricola.isBlank()) {
-            return false;
-        }
-        Connection conn = connectionManager.getConnection();
-        try (PreparedStatement ps = conn.prepareStatement(SQL_EXISTS_MATRICOLA)) {
-            ps.setString(1, Studente.RUOLO);
-            ps.setString(2, matricola.trim().toUpperCase(Locale.ROOT));
-            try (ResultSet rs = ps.executeQuery()) {
-                return rs.next();
-            }
-        } catch (SQLException e) {
-            throw new DAOException("Errore JDBC durante la verifica della matricola", e);
         }
     }
 
@@ -137,8 +118,8 @@ public class JdbcUtenteDAO implements UtenteDAO {
     }
 
     private static String extractIdentificativo(Utente utente) {
-        if (utente instanceof Studente studente) {
-            return studente.getMatricola();
+        if (utente instanceof Studente) {
+            return "";
         }
         if (utente instanceof Gestore gestore) {
             return gestore.getCodiceOperatore();
@@ -147,8 +128,8 @@ public class JdbcUtenteDAO implements UtenteDAO {
     }
 
     private static String extractDettaglio(Utente utente) {
-        if (utente instanceof Studente studente) {
-            return studente.getUniversita();
+        if (utente instanceof Studente) {
+            return "";
         }
         if (utente instanceof Gestore gestore) {
             return gestore.getTelefonoServizio();
@@ -163,14 +144,13 @@ public class JdbcUtenteDAO implements UtenteDAO {
         String email = rs.getString("email");
         String password = rs.getString("password");
         boolean attivo = rs.getBoolean("attivo");
-        String identificativo = rs.getString("codice_identificativo");
-        String dettaglio = rs.getString("dettaglio");
 
         if (Studente.RUOLO.equals(ruolo)) {
-            return new Studente(nome, cognome, email, password, identificativo, dettaglio, attivo);
+            return new Studente(nome, cognome, email, password, attivo);
         }
         if (Gestore.RUOLO.equals(ruolo)) {
-            return new Gestore(nome, cognome, email, password, identificativo, dettaglio, attivo);
+            return new Gestore(nome, cognome, email, password,
+                    rs.getString("codice_identificativo"), rs.getString("dettaglio"), attivo);
         }
         throw new DAOException("Ruolo utente non riconosciuto nel database: " + ruolo);
     }

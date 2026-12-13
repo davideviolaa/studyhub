@@ -2,7 +2,7 @@
 
 INSERT INTO utenti (email, ruolo, nome, cognome, password, attivo, codice_identificativo, dettaglio)
 VALUES
-    ('mario.rossi@uniroma2.it', 'STUDENTE', 'Mario', 'Rossi', 'Studente123!', TRUE, '0312345', 'Tor Vergata'),
+    ('mario.rossi@uniroma2.it', 'STUDENTE', 'Mario', 'Rossi', 'Studente123!', TRUE, '', ''),
     ('laura.bianchi@studyhub.it', 'GESTORE', 'Laura', 'Bianchi', 'Gestore123!', TRUE, 'OP-01', '0672590001');
 
 INSERT INTO aule_studio (codice_aula, nome, indirizzo, capienza_massima, tariffa_oraria, servizi_inclusi, attiva)
@@ -27,8 +27,10 @@ INSERT INTO fasce_orarie (codice_aula, ora_inizio, ora_fine, coefficiente_tariff
 VALUES
     ('AULA-TV1', '09:00:00', '13:00:00', 1.00),
     ('AULA-TV1', '14:00:00', '18:00:00', 1.00),
+    ('AULA-TV1', '18:00:00', '22:00:00', 1.00),
     ('AULA-CEN', '09:00:00', '13:00:00', 1.00),
-    ('AULA-CEN', '14:00:00', '18:00:00', 1.00);
+    ('AULA-CEN', '14:00:00', '18:00:00', 1.00),
+    ('AULA-CEN', '18:00:00', '22:00:00', 1.00);
 
 INSERT INTO servizi_extra (codice_aula, codice_servizio, nome, descrizione, costo_unitario, tipo_tariffa, disponibile)
 VALUES
@@ -37,7 +39,7 @@ VALUES
     ('AULA-TV1', 'EXT-TAB', 'Noleggio tablet', 'Tablet con penna digitale', 1.50, 'ORARIA', TRUE),
     ('AULA-CEN', 'EXT-KIT', 'Kit cancelleria', 'Blocco note, penne ed evidenziatori', 2.00, 'FISSA', TRUE);
 
-INSERT INTO codici_sconto (codice, tipologia, tipo_sconto, valore_sconto, universita_convenzionata, data_scadenza, utilizzabile)
+INSERT INTO codici_sconto (codice, tipologia, tipo_sconto, valore_sconto, data_scadenza, utilizzabile)
 VALUES
-    ('STUDY2', 'BUONO', 'IMPORTO_FISSO', 2.00, NULL, '2027-12-31', TRUE),
-    ('TORV20', 'CONVENZIONE', 'PERCENTUALE', 20.00, 'Tor Vergata', '2027-12-31', TRUE);
+    ('STUDY2', 'BUONO', 'IMPORTO_FISSO', 2.00, '2027-12-31', TRUE),
+    ('TORV20', 'CONVENZIONE', 'PERCENTUALE', 20.00, '2027-12-31', TRUE);

@@ -44,7 +44,7 @@ public class GestisciPrenotazioniController {
             throws SessioneNonValidaException, OperazioneNonConsentitaException {
         Studente studente = SessionHelper.requireStudente(sessionId);
         List<Prenotazione> attive = DAOFactory.getInstance().createPrenotazioneDAO()
-                .findByStudente(studente.getMatricola()).stream()
+                .findByStudente(studente.getEmail()).stream()
                 .filter(p -> p.verificaStato(StatoPrenotazione.ATTIVA))
                 .sorted(Comparator.comparing(Prenotazione::getDataSessione)
                         .thenComparing(p -> p.getFasciaOraria().getOraInizio()))
@@ -56,7 +56,7 @@ public class GestisciPrenotazioniController {
             throws SessioneNonValidaException, OperazioneNonConsentitaException {
         Studente studente = SessionHelper.requireStudente(sessionId);
         List<Prenotazione> storico = DAOFactory.getInstance().createPrenotazioneDAO()
-                .findByStudente(studente.getMatricola()).stream()
+                .findByStudente(studente.getEmail()).stream()
                 .filter(p -> !p.verificaStato(StatoPrenotazione.ATTIVA)
                         && !p.verificaStato(StatoPrenotazione.PROVVISORIA))
                 .sorted(Comparator.comparing(Prenotazione::getDataSessione).reversed())

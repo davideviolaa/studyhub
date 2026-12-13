@@ -26,18 +26,6 @@ public class DemoUtenteDAO implements UtenteDAO {
     }
 
     @Override
-    public boolean existsByMatricola(String matricola) {
-        if (matricola == null || matricola.isBlank()) {
-            return false;
-        }
-        String target = matricola.trim();
-        return store.values().stream()
-                .filter(Studente.class::isInstance)
-                .map(Studente.class::cast)
-                .anyMatch(s -> s.haMatricola(target));
-    }
-
-    @Override
     public List<Studente> findAllStudenti() {
         return store.values().stream()
                 .filter(Studente.class::isInstance)

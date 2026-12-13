@@ -205,7 +205,10 @@ public class AulaStudio {
 
     public void registraPrenotazione(Prenotazione prenotazione) {
         Objects.requireNonNull(prenotazione, "La prenotazione non puo' essere null");
-        if (!prenotazioni.contains(prenotazione)) {
+        int idx = prenotazioni.indexOf(prenotazione);
+        if (idx >= 0) {
+            prenotazioni.set(idx, prenotazione);
+        } else {
             prenotazioni.add(prenotazione);
         }
     }

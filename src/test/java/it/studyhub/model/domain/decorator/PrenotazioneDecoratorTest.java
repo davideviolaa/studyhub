@@ -34,8 +34,7 @@ class PrenotazioneDecoratorTest {
 
     @BeforeEach
     void setUp() {
-        Studente studente = new Studente("Giulia", "Verdi", "giulia@uniroma2.it", "Pwd123!",
-                "0399999", "Tor Vergata");
+        Studente studente = new Studente("Giulia", "Verdi", "giulia@uniroma2.it", "Pwd123!");
         AulaStudio aula = new AulaStudio("AULA-1", "Aula Centrale", "Via Roma 10",
                 30, 2.00, List.of("Wi-Fi"));
         FasciaOraria fascia4Ore = new FasciaOraria(LocalTime.of(14, 0), LocalTime.of(18, 0), 1.0);
@@ -54,7 +53,7 @@ class PrenotazioneDecoratorTest {
     void composizioneFissaEScontoImportoFissoCoerenteConPrototipoUI() {
         // 4 ore * 2.00 = 8.00 + Monitor fisso 3.00 = 11.00 - Buono fisso 2.00 = 9.00
         CodiceSconto buonoFisso = new CodiceSconto("STUDY2", "BUONO",
-                TipoSconto.IMPORTO_FISSO, 2.00, null, LocalDate.of(2026, 12, 31), true);
+                TipoSconto.IMPORTO_FISSO, 2.00, LocalDate.of(2026, 12, 31), true);
 
         prenotazione.applicaServizioExtra(monitorFisso);
         prenotazione.applicaCodiceSconto(buonoFisso);
@@ -70,7 +69,7 @@ class PrenotazioneDecoratorTest {
         // Base 8.00 + Monitor fisso 3.00 + Tablet orario (1.50 * 4 = 6.00) = 17.00
         // Sconto 10% su 17.00 = -1.70 -> 15.30
         CodiceSconto sconto10 = new CodiceSconto("UNI10", "CONVENZIONE",
-                TipoSconto.PERCENTUALE, 10.0, "Tor Vergata", LocalDate.of(2026, 12, 31), true);
+                TipoSconto.PERCENTUALE, 10.0, LocalDate.of(2026, 12, 31), true);
 
         PrenotazioneComponent comp = new PrenotazioneBase(prenotazione);
         comp = new ServizioExtraFissoDecorator(comp, monitorFisso);
@@ -83,7 +82,7 @@ class PrenotazioneDecoratorTest {
     @Test
     void scontoSuperioreAlSubtotaleAzzeraImportoSenzaValoriNegativi() {
         CodiceSconto buonoAlto = new CodiceSconto("FREE50", "PROMO",
-                TipoSconto.IMPORTO_FISSO, 50.00, null, LocalDate.of(2026, 12, 31), true);
+                TipoSconto.IMPORTO_FISSO, 50.00, LocalDate.of(2026, 12, 31), true);
 
         prenotazione.applicaCodiceSconto(buonoAlto);
         assertEquals(0.00, prenotazione.calcolaImportoTotale());

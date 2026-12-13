@@ -205,9 +205,10 @@ public class CliPrenotazioneView implements PrenotazioneView {
     private boolean eseguiPagamentoEConferma(String sid, PrenotazioneBean corrente) {
         PagamentoBean pagamento = null;
         if (corrente.getImportoTotale() > 0.0) {
-            String metodo = io.readLine("Metodo pagamento (CARTA / PAYPAL): ");
-            String token = io.readLine("Riferimento / Token transazione: ");
-            pagamento = new PagamentoBean(corrente.getIdBozza(), corrente.getImportoTotale(), metodo, token);
+            pagamento = leggiDatiPagamento(corrente);
+            if (pagamento == null) {
+                return false;
+            }
         }
         try {
             PrenotazioneBean confermata = prenotaController.finalizzaPrenotazione(sid, pagamento);
@@ -221,6 +222,31 @@ public class CliPrenotazioneView implements PrenotazioneView {
             comunicaErroreOIndisponibilita(e.getMessage());
             return false;
         }
+    }
+
+    private PagamentoBean leggiDatiPagamento(PrenotazioneBean corrente) {
+        io.println("Metodo di pagamento: 1. Carta di Credito / Debito | 2. PayPal");
+        String scelta = io.readLine("Scelta metodo (1/2): ");
+        if ("2".equals(scelta) || "PAYPAL".equalsIgnoreCase(scelta)) {
+            String emailPayPal = io.readLine("Email account PayPal: ");
+            if (emailPayPal.isBlank() || !emailPayPal.contains("@")) {
+                showError("Email PayPal non valida.");
+                return null;
+            }
+            return new PagamentoBean(corrente.getIdBozza(), corrente.getImportoTotale(),
+                    "PayPal", "PP-" + emailPayPal);
+        }
+        String intestatario = io.readLine("Intestatario carta: ");
+        String numeroCarta = io.readLine("Numero carta (16 cifre): ");
+        String scadenza = io.readLine("Scadenza (MM/AA): ");
+        String cvc = io.readLine("CVC (3 cifre): ");
+        if (intestatario.isBlank() || numeroCarta.length() < 12 || scadenza.isBlank() || cvc.length() < 3) {
+            showError("Dati della carta incompleti o non validi.");
+            return null;
+        }
+        String ultimeQuattro = numeroCarta.substring(numeroCarta.length() - 4);
+        return new PagamentoBean(corrente.getIdBozza(), corrente.getImportoTotale(),
+                "Carta di Credito / Debito", "CARD-****" + ultimeQuattro);
     }
 
     private void annullaBozzaSilenziosamente(String sid) {

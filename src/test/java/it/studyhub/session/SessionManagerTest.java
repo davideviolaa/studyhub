@@ -35,7 +35,7 @@ class SessionManagerTest {
     @Test
     void sessioniMultiUtenteSonoDistinteEIndipendenti() {
         SessionManager manager = SessionManager.getInstance();
-        Studente studente = new Studente("Luca", "Neri", "luca@uniroma2.it", "Pass1!", "0300001", "Tor Vergata");
+        Studente studente = new Studente("Luca", "Neri", "luca@uniroma2.it", "Pass1!");
         Gestore gestore = new Gestore("Anna", "Blu", "anna@studyhub.it", "Pass2!", "OP-99", "0699999");
 
         Sessione sessioneStudente = manager.creaNuovaSessione(studente);

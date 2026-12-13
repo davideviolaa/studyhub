@@ -84,7 +84,7 @@
                                     onAction="#onCaricaMonitoraggioClick"/>
                         </HBox>
                         <ListView fx:id="prenotazioniMonitorListView" prefHeight="240"/>
-                        <Label text="Notifiche Eventi in Tempo Reale (Observer)" styleClass="section-title"/>
+                        <Label text="Notifiche Eventi in Tempo Reale" styleClass="section-title"/>
                         <ListView fx:id="observerFeedListView" prefHeight="150"/>
                     </VBox>
                 </Tab>
@@ -95,7 +95,7 @@
                         <Label text="Validazione Accesso Studente" styleClass="section-title"/>
                         <HBox spacing="10">
                             <TextField fx:id="checkInCodiceField" promptText="Codice univoco (es. SH-XXXXXXXX)"
-                                       HBox.hgrow="ALWAYS"/>
+                                       onAction="#onValidaCheckInClick" HBox.hgrow="ALWAYS"/>
                             <Button text="Valida Ingresso" styleClass="primary-button"
                                     onAction="#onValidaCheckInClick"/>
                         </HBox>

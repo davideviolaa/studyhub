@@ -28,7 +28,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class DomainModelTest {
 
-    private static final String UNI_TOR_VERGATA = "Tor Vergata";
     private static final String EMAIL_MARIO = "mario.rossi@uniroma2.it";
     private static final String PASS_MARIO = "Secret123!";
     private static final LocalDate DATA_TEST = LocalDate.of(2026, 6, 15);
@@ -43,8 +42,7 @@ class DomainModelTest {
 
     @BeforeEach
     void setUp() {
-        studente = new Studente("Mario", "Rossi", EMAIL_MARIO, PASS_MARIO,
-                "0312345", UNI_TOR_VERGATA);
+        studente = new Studente("Mario", "Rossi", EMAIL_MARIO, PASS_MARIO);
         gestore = new Gestore("Laura", "Bianchi", "laura.bianchi@studyhub.it", "Admin123!",
                 "OP-01", "061234567");
 
@@ -195,7 +193,7 @@ class DomainModelTest {
         assertFalse(prenotazione.isModificabile());
 
         ServizioExtra disp = new ServizioExtra("OK", "Monitor", "", 3.0, TipoTariffaServizio.FISSA);
-        CodiceSconto sconto = new CodiceSconto("S10", "PROMO", TipoSconto.PERCENTUALE, 10.0, null,
+        CodiceSconto sconto = new CodiceSconto("S10", "PROMO", TipoSconto.PERCENTUALE, 10.0,
                 DATA_TEST.plusDays(10), true);
         assertThrows(IllegalStateException.class, () -> prenotazione.applicaServizioExtra(disp));
         assertThrows(IllegalStateException.class, () -> prenotazione.applicaCodiceSconto(sconto));
@@ -204,10 +202,11 @@ class DomainModelTest {
 
         assertFalse(prenotazione.validaIngresso(null));
         assertFalse(prenotazione.validaIngresso(LocalDateTime.of(DATA_TEST.plusDays(1), LocalTime.of(15, 0))));
-        assertFalse(prenotazione.validaIngresso(LocalDateTime.of(DATA_TEST, LocalTime.of(12, 30))));
+        assertFalse(prenotazione.validaIngresso(LocalDateTime.of(DATA_TEST, LocalTime.of(19, 0))));
 
         assertTrue(prenotazione.validaIngresso(LocalDateTime.of(DATA_TEST, LocalTime.of(14, 15))));
         assertTrue(prenotazione.isCompletata());
+        assertFalse(prenotazione.validaIngresso(LocalDateTime.of(DATA_TEST, LocalTime.of(15, 0))));
         assertTrue(studente.haUsufruitoDi(prenotazione));
         assertFalse(studente.haUsufruitoDi(null));
         assertThrows(IllegalStateException.class, prenotazione::annulla);
@@ -251,18 +250,18 @@ class DomainModelTest {
     }
 
     @Test
-    void codiceScontoValidaConvenzioneScadenzaERiduzioni() {
+    void codiceScontoValidaScadenzaUtilizzoERiduzioni() {
         CodiceSconto convOk = new CodiceSconto("TORV20", "CONVENZIONE",
-                TipoSconto.PERCENTUALE, 20.0, UNI_TOR_VERGATA, DATA_TEST.plusDays(10), true);
-        CodiceSconto altraUni = new CodiceSconto("SAP20", "CONVENZIONE",
-                TipoSconto.PERCENTUALE, 20.0, "Sapienza", DATA_TEST.plusDays(10), true);
+                TipoSconto.PERCENTUALE, 20.0, DATA_TEST.plusDays(10), true);
+        CodiceSconto altro = new CodiceSconto("SAP20", "CONVENZIONE",
+                TipoSconto.PERCENTUALE, 20.0, DATA_TEST.plusDays(10), true);
         CodiceSconto scaduto = new CodiceSconto("OLD10", "PROMO",
-                TipoSconto.IMPORTO_FISSO, 2.0, null, DATA_TEST.minusDays(1), true);
+                TipoSconto.IMPORTO_FISSO, 2.0, DATA_TEST.minusDays(1), true);
 
         assertTrue(convOk.isValidoPer(DATA_TEST, studente));
         assertFalse(convOk.isValidoPer(null, studente));
         assertFalse(convOk.isValidoPer(DATA_TEST, null));
-        assertFalse(altraUni.isValidoPer(DATA_TEST, studente));
+        assertFalse(convOk.isValidoPer(DATA_TEST, new Studente("Dis", "Attivo", "d@uni.it", "P", false)));
         assertFalse(scaduto.isValidoPer(DATA_TEST, studente));
 
         assertEquals(0.0, convOk.calcolaRiduzione(0.0));
@@ -270,22 +269,21 @@ class DomainModelTest {
         assertEquals("CONVENZIONE", convOk.getTipologia());
         assertEquals(TipoSconto.PERCENTUALE, convOk.getTipoSconto());
         assertEquals(20.0, convOk.getValoreSconto());
-        assertEquals(UNI_TOR_VERGATA, convOk.getUniversitaConvenzionata());
         assertEquals(DATA_TEST.plusDays(10), convOk.getDataScadenza());
 
         CodiceSconto duplicato = new CodiceSconto("torv20", "ALTRO",
-                TipoSconto.IMPORTO_FISSO, 1.0, null, DATA_TEST, true);
+                TipoSconto.IMPORTO_FISSO, 1.0, DATA_TEST, true);
         assertEquals(convOk, duplicato);
         assertEquals(convOk.hashCode(), duplicato.hashCode());
-        assertNotEquals(altraUni, convOk);
+        assertNotEquals(altro, convOk);
 
         convOk.segnaComeUtilizzato();
         assertFalse(convOk.isValidoPer(DATA_TEST, studente));
 
         assertThrows(IllegalArgumentException.class,
-                () -> new CodiceSconto("BAD", "P", TipoSconto.IMPORTO_FISSO, 0.0, null, DATA_TEST, true));
+                () -> new CodiceSconto("BAD", "P", TipoSconto.IMPORTO_FISSO, 0.0, DATA_TEST, true));
         assertThrows(IllegalArgumentException.class,
-                () -> new CodiceSconto("BAD", "P", TipoSconto.PERCENTUALE, 120.0, null, DATA_TEST, true));
+                () -> new CodiceSconto("BAD", "P", TipoSconto.PERCENTUALE, 120.0, DATA_TEST, true));
     }
 
     @Test
@@ -352,33 +350,26 @@ class DomainModelTest {
     }
 
     @Test
-    void studenteCopreCredenzialiSetterConvenzioneEEquals() {
+    void studenteCopreCredenzialiSetterEEquals() {
         assertTrue(studente.verificaCredenziali("MARIO.ROSSI@UNIROMA2.IT", PASS_MARIO));
         assertFalse(studente.verificaCredenziali(EMAIL_MARIO, "WrongPass"));
         assertFalse(studente.verificaCredenziali(null, PASS_MARIO));
         assertFalse(studente.haEmail(null));
-        assertTrue(studente.haMatricola("0312345"));
-        assertFalse(studente.haMatricola(null));
-        assertTrue(studente.verificaConvenzione(null));
         assertEquals("Mario Rossi", studente.getNominativo());
         assertEquals(EMAIL_MARIO, studente.getEmailContatto());
         assertEquals("Mario", studente.getNome());
         assertEquals("Rossi", studente.getCognome());
         assertEquals(PASS_MARIO, studente.getPassword());
-        assertEquals("0312345", studente.getMatricola());
-        assertEquals(UNI_TOR_VERGATA, studente.getUniversita());
 
         studente.setNome("Marco");
         studente.setCognome("Neri");
         studente.setEmail("marco.neri@uniroma2.it");
         studente.setPassword("NewPass9!");
-        studente.setMatricola("0399999");
-        studente.setUniversita("Sapienza");
         studente.setAttivo(false);
         assertFalse(studente.verificaCredenziali("marco.neri@uniroma2.it", "NewPass9!"));
 
-        Studente cloneStudente = new Studente("Marco", "Neri", "marco.neri@uniroma2.it", "x", "0399999", "Sapienza");
-        Studente altroStudente = new Studente("Altro", "Stud", "altro@uniroma2.it", "x", "0311111", "Sapienza");
+        Studente cloneStudente = new Studente("Marco", "Neri", "marco.neri@uniroma2.it", "x");
+        Studente altroStudente = new Studente("Altro", "Stud", "altro@uniroma2.it", "x");
         assertEquals(studente, cloneStudente);
         assertEquals(studente.hashCode(), cloneStudente.hashCode());
         assertNotEquals(gestore, studente);

@@ -79,18 +79,15 @@ public class FsPrenotazioneDAO implements PrenotazioneDAO {
     }
 
     @Override
-    public List<Prenotazione> findByStudente(String matricola) {
-        if (matricola == null || matricola.isBlank()) {
+    public List<Prenotazione> findByStudente(String emailStudente) {
+        if (emailStudente == null || emailStudente.isBlank()) {
             return List.of();
         }
-        String target = matricola.trim();
+        String target = emailStudente.trim();
         List<Prenotazione> result = new ArrayList<>();
         for (String[] row : CsvUtils.readRows(prenotazioniFile)) {
-            if (row.length >= MIN_COLUMNS) {
-                Prenotazione p = hydratePrenotazione(row);
-                if (p.getStudente().haMatricola(target)) {
-                    result.add(p);
-                }
+            if (row.length >= MIN_COLUMNS && row[COL_EMAIL_STUDENTE].trim().equalsIgnoreCase(target)) {
+                result.add(hydratePrenotazione(row));
             }
         }
         return result;

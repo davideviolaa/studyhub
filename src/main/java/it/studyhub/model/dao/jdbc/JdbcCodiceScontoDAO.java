@@ -9,7 +9,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Types;
 import java.time.LocalDate;
 import java.util.Locale;
 import java.util.Objects;
@@ -20,14 +19,14 @@ import java.util.Objects;
 public class JdbcCodiceScontoDAO implements CodiceScontoDAO {
 
     private static final String SQL_FIND_BY_CODICE =
-            "SELECT codice, tipologia, tipo_sconto, valore_sconto, universita_convenzionata, "
-                    + "data_scadenza, utilizzabile FROM codici_sconto WHERE UPPER(codice) = ?";
+            "SELECT codice, tipologia, tipo_sconto, valore_sconto, data_scadenza, utilizzabile "
+                    + "FROM codici_sconto WHERE UPPER(codice) = ?";
     private static final String SQL_UPDATE =
             "UPDATE codici_sconto SET tipologia = ?, tipo_sconto = ?, valore_sconto = ?, "
-                    + "universita_convenzionata = ?, data_scadenza = ?, utilizzabile = ? WHERE UPPER(codice) = ?";
+                    + "data_scadenza = ?, utilizzabile = ? WHERE UPPER(codice) = ?";
     private static final String SQL_INSERT =
             "INSERT INTO codici_sconto (codice, tipologia, tipo_sconto, valore_sconto, "
-                    + "universita_convenzionata, data_scadenza, utilizzabile) VALUES (?, ?, ?, ?, ?, ?, ?)";
+                    + "data_scadenza, utilizzabile) VALUES (?, ?, ?, ?, ?, ?)";
     private static final String SQL_MARK_USED =
             "UPDATE codici_sconto SET utilizzabile = FALSE WHERE UPPER(codice) = ?";
 
@@ -85,10 +84,9 @@ public class JdbcCodiceScontoDAO implements CodiceScontoDAO {
             ps.setString(1, sconto.getTipologia());
             ps.setString(2, sconto.getTipoSconto().name());
             ps.setDouble(3, sconto.getValoreSconto());
-            setNullableString(ps, 4, sconto.getUniversitaConvenzionata());
-            ps.setObject(5, sconto.getDataScadenza());
-            ps.setBoolean(6, sconto.isUtilizzabile());
-            ps.setString(7, sconto.getCodice().toUpperCase(Locale.ROOT));
+            ps.setObject(4, sconto.getDataScadenza());
+            ps.setBoolean(5, sconto.isUtilizzabile());
+            ps.setString(6, sconto.getCodice().toUpperCase(Locale.ROOT));
             return ps.executeUpdate() > 0;
         }
     }
@@ -99,18 +97,9 @@ public class JdbcCodiceScontoDAO implements CodiceScontoDAO {
             ps.setString(2, sconto.getTipologia());
             ps.setString(3, sconto.getTipoSconto().name());
             ps.setDouble(4, sconto.getValoreSconto());
-            setNullableString(ps, 5, sconto.getUniversitaConvenzionata());
-            ps.setObject(6, sconto.getDataScadenza());
-            ps.setBoolean(7, sconto.isUtilizzabile());
+            ps.setObject(5, sconto.getDataScadenza());
+            ps.setBoolean(6, sconto.isUtilizzabile());
             ps.executeUpdate();
-        }
-    }
-
-    private static void setNullableString(PreparedStatement ps, int index, String value) throws SQLException {
-        if (value == null || value.isBlank()) {
-            ps.setNull(index, Types.VARCHAR);
-        } else {
-            ps.setString(index, value);
         }
     }
 
@@ -120,7 +109,6 @@ public class JdbcCodiceScontoDAO implements CodiceScontoDAO {
                 rs.getString("tipologia"),
                 TipoSconto.valueOf(rs.getString("tipo_sconto").trim().toUpperCase(Locale.ROOT)),
                 rs.getDouble("valore_sconto"),
-                rs.getString("universita_convenzionata"),
                 rs.getObject("data_scadenza", LocalDate.class),
                 rs.getBoolean("utilizzabile")
         );

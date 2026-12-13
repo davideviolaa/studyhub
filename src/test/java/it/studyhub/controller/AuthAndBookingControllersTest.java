@@ -26,6 +26,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.List;
@@ -85,16 +86,11 @@ class AuthAndBookingControllersTest {
     @Test
     void registrazioneELoginGestisconoSuccessoDuplicatiELogout() throws Exception {
         RegistrazioneBean nuovo = new RegistrazioneBean(
-                "Giulia", "Verdi", "giulia.verdi@uniroma2.it", "Giulia123!", "0398765", "Tor Vergata");
+                "Giulia", "Verdi", "giulia.verdi@uniroma2.it", "Giulia123!");
         registrazioneController.registraNuovoStudente(nuovo);
 
         assertThrows(ValidazioneException.class, () -> registrazioneController.registraNuovoStudente(null));
         assertThrows(ValidazioneException.class, () -> registrazioneController.registraNuovoStudente(nuovo));
-
-        RegistrazioneBean stessaMatricola = new RegistrazioneBean(
-                "Altro", "Studente", "altro@uniroma2.it", "Password1!", "0398765", "Tor Vergata");
-        assertThrows(ValidazioneException.class,
-                () -> registrazioneController.registraNuovoStudente(stessaMatricola));
 
         SessioneBean sessione = loginController.autenticaUtente(
                 new CredenzialiBean("giulia.verdi@uniroma2.it", "Giulia123!"));
@@ -135,11 +131,11 @@ class AuthAndBookingControllersTest {
         assertEquals(15.0, conSconto.getImportoTotale());
         assertEquals("STUDY2", conSconto.getCodiceScontoApplicato());
 
-        PagamentoBean pagamentoRifiutato = new PagamentoBean(bozza.getIdBozza(), 15.0, "RIFIUTATA", "TOK-1");
+        PagamentoBean pagamentoRifiutato = new PagamentoBean(bozza.getIdBozza(), 15.0, "Carta di Credito / Debito", "FAIL-1");
         assertThrows(PagamentoException.class,
                 () -> prenotaController.finalizzaPrenotazione(sid, pagamentoRifiutato));
 
-        PagamentoBean pagamentoValido = new PagamentoBean(bozza.getIdBozza(), 15.0, "CARTA", "TOK-OK");
+        PagamentoBean pagamentoValido = new PagamentoBean(bozza.getIdBozza(), 15.0, "Carta di Credito / Debito", "CARD-****1234");
         PrenotazioneBean confermata = prenotaController.finalizzaPrenotazione(sid, pagamentoValido);
         assertNotNull(confermata.getCodiceUnivoco());
         assertEquals(15.0, confermata.getImportoTotale());
@@ -162,7 +158,15 @@ class AuthAndBookingControllersTest {
         assertThrows(ValidazioneException.class,
                 () -> prenotaController.verificaDisponibilitaEPreparaRiepilogo(sidMario, dataPassata));
 
-        PrenotazioneBean bozza = prenotaController.verificaDisponibilitaEPreparaRiepilogo(sidMario, creaRichiestaValida());
+        PrenotazioneBean fasciaTerminata = creaRichiestaValida();
+        fasciaTerminata.setDataSessione(DATA_FUTURA);
+        LocalDateTime dopoFineFascia = LocalDateTime.of(DATA_FUTURA, LocalTime.of(15, 0));
+        assertThrows(ValidazioneException.class,
+                () -> prenotaController.verificaDisponibilitaEPreparaRiepilogo(
+                        sidMario, fasciaTerminata, dopoFineFascia));
+
+        PrenotazioneBean bozza = prenotaController.verificaDisponibilitaEPreparaRiepilogo(
+                sidMario, creaRichiestaValida(), null);
         assertNotNull(bozza.getIdBozza());
         assertThrows(CodiceScontoNonValidoException.class,
                 () -> scontoController.validaEApplicaCodice(sidMario, "INESISTENTE"));

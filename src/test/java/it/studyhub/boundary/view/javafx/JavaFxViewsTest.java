@@ -12,11 +12,16 @@ import it.studyhub.bean.ServizioExtraBean;
 import it.studyhub.bean.SessioneBean;
 import it.studyhub.config.PersistenceMode;
 import it.studyhub.config.UiMode;
+import it.studyhub.exception.ValidazioneException;
+import it.studyhub.model.dao.factory.DAOFactory;
+import it.studyhub.model.domain.CodiceSconto;
+import it.studyhub.model.domain.enumerations.TipoSconto;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.List;
@@ -25,6 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -61,7 +67,7 @@ class JavaFxViewsTest {
         view.close();
 
         RegistrazioneBean nuovo = new RegistrazioneBean(
-                "Luca", "Neri", "luca.neri@uniroma2.it", "Luca123!", "0388888", "Tor Vergata");
+                "Luca", "Neri", "luca.neri@uniroma2.it", "Luca123!");
         assertTrue(view.eseguiRegistrazione(nuovo));
         assertFalse(view.eseguiRegistrazione(nuovo));
 
@@ -213,5 +219,128 @@ class JavaFxViewsTest {
         assertFalse(aule.disattivaAula("AULA-NO"));
         assertTrue(aule.caricaMonitoraggio("AULA-NO").isEmpty());
         assertEquals(0, aule.inviaComunicazione(null));
+    }
+
+    @Test
+    void fxCheckInValidaPrenotazioneAttivaEAbilitaRecensioneEValidazionePagamento() throws ValidazioneException {
+        assertEquals("CARD-****1234", FXPrenotazioneView.validaECostruisciTokenCarta(
+                "Mario Rossi", "4111 1111 1111 1234", "12/28", "123"));
+        assertEquals("PP-" + EMAIL_MARIO, FXPrenotazioneView.validaECostruisciTokenPayPal(EMAIL_MARIO));
+        assertThrows(ValidazioneException.class,
+                () -> FXPrenotazioneView.validaECostruisciTokenCarta("", "4111111111111234", "12/28", "123"));
+        assertThrows(ValidazioneException.class,
+                () -> FXPrenotazioneView.validaECostruisciTokenCarta("Mario", "1234", "12/28", "123"));
+        assertThrows(ValidazioneException.class,
+                () -> FXPrenotazioneView.validaECostruisciTokenCarta("Mario", "4111111111111234", "", "123"));
+        assertThrows(ValidazioneException.class,
+                () -> FXPrenotazioneView.validaECostruisciTokenCarta("Mario", "4111111111111234", "12/28", "1"));
+        assertThrows(ValidazioneException.class,
+                () -> FXPrenotazioneView.validaECostruisciTokenPayPal("email-non-valida"));
+
+        FXLoginView login = new FXLoginView(null);
+        login.eseguiLogin(EMAIL_MARIO, PASS_MARIO);
+        FXPrenotazioneView prenView = new FXPrenotazioneView(null);
+        prenView.preparaRiepilogo(CODICE_TV1, DATA_FUTURA, LocalTime.of(9, 0), LocalTime.of(13, 0));
+        PrenotazioneBean confermata = prenView.confermaPagamento(
+                FXPrenotazioneView.METODO_CARTA, "CARD-****1234");
+        assertNotNull(confermata);
+
+        // Gestore valida check-in della prenotazione attiva
+        login.eseguiLogin(EMAIL_LAURA, PASS_LAURA);
+        FXGestioneAuleView gestoreView = new FXGestioneAuleView(null);
+        assertNotNull(gestoreView.eseguiCheckIn(confermata.getCodiceUnivoco()));
+
+        // Studente ora trova la sessione nello Storico e pubblica la recensione
+        login.eseguiLogin(EMAIL_MARIO, PASS_MARIO);
+        FXGestionePrenotazioniView studView = new FXGestionePrenotazioniView(null);
+        studView.caricaElenco();
+        assertEquals(1, studView.getStoricoCorrente().size());
+        assertTrue(studView.pubblicaRecensione(confermata.getCodiceUnivoco(), 5, "Ottima aula!"));
+    }
+
+    @Test
+    void fxPrenotazioneValidaFormPagamentoCartaPayPalEGratuita() {
+        FXLoginView login = new FXLoginView(null);
+        login.eseguiLogin(EMAIL_MARIO, PASS_MARIO);
+        FXPrenotazioneView prenView = new FXPrenotazioneView(null);
+
+        assertNull(prenView.confermaPagamentoDaForm(
+                FXPrenotazioneView.METODO_CARTA, "Mario", "4111111111111234", "12/28", "123", EMAIL_MARIO));
+
+        prenView.preparaRiepilogo(CODICE_TV1, DATA_FUTURA, LocalTime.of(9, 0), LocalTime.of(13, 0));
+        assertNull(prenView.confermaPagamentoDaForm(
+                FXPrenotazioneView.METODO_CARTA, null, null, null, null, null));
+        assertNotNull(prenView.confermaPagamentoDaForm(
+                FXPrenotazioneView.METODO_CARTA, "Mario Rossi", "4111111111111234", "12/28", "123", null));
+
+        prenView.preparaRiepilogo(CODICE_TV1, DATA_FUTURA, LocalTime.of(14, 0), LocalTime.of(18, 0));
+        assertNull(prenView.confermaPagamentoDaForm(
+                FXPrenotazioneView.METODO_PAYPAL, null, null, null, null, "senza-punto@dominio"));
+        assertNotNull(prenView.confermaPagamentoDaForm(
+                FXPrenotazioneView.METODO_PAYPAL, null, null, null, null, EMAIL_MARIO));
+
+        DAOFactory.getInstance().createCodiceScontoDAO().save(new CodiceSconto(
+                "FREE100", "PROMO", TipoSconto.PERCENTUALE, 100.0, DATA_FUTURA.plusDays(10), true));
+        prenView.preparaRiepilogo(CODICE_TV1, DATA_FUTURA, LocalTime.of(18, 0), LocalTime.of(22, 0));
+        prenView.applicaCodiceSconto("FREE100");
+        assertNotNull(prenView.confermaPagamentoDaForm(
+                FXPrenotazioneView.METODO_CARTA, null, null, null, null, null));
+
+        assertThrows(ValidazioneException.class,
+                () -> FXPrenotazioneView.validaECostruisciTokenCarta("Mario", null, "12/28", "123"));
+        assertThrows(ValidazioneException.class,
+                () -> FXPrenotazioneView.validaECostruisciTokenCarta("Mario", "12345678901234567890", "12/28", "123"));
+        assertThrows(ValidazioneException.class,
+                () -> FXPrenotazioneView.validaECostruisciTokenCarta("Mario", "4111111111111234", null, "123"));
+        assertThrows(ValidazioneException.class,
+                () -> FXPrenotazioneView.validaECostruisciTokenCarta("Mario", "4111111111111234", "12/28", "12345"));
+        assertThrows(ValidazioneException.class,
+                () -> FXPrenotazioneView.validaECostruisciTokenPayPal(null));
+        assertThrows(ValidazioneException.class,
+                () -> FXPrenotazioneView.validaECostruisciTokenPayPal("   "));
+    }
+
+    @Test
+    void fxPrenotazioneSelezionaPrimaFasciaPrenotabileInBaseAllOrario() {
+        List<FasciaOrariaBean> fasce = List.of(
+                new FasciaOrariaBean(LocalTime.of(9, 0), LocalTime.of(13, 0), 1.0),
+                new FasciaOrariaBean(LocalTime.of(14, 0), LocalTime.of(18, 0), 1.0),
+                new FasciaOrariaBean(LocalTime.of(18, 0), LocalTime.of(22, 0), 1.0));
+        LocalDate oggi = LocalDate.of(2026, 12, 13);
+
+        assertEquals(0, FXPrenotazioneView.trovaIndicePrimaFasciaPrenotabile(
+                fasce, oggi, LocalDateTime.of(oggi, LocalTime.of(10, 0))));
+        assertEquals(2, FXPrenotazioneView.trovaIndicePrimaFasciaPrenotabile(
+                fasce, oggi, LocalDateTime.of(oggi, LocalTime.of(20, 23))));
+        assertEquals(0, FXPrenotazioneView.trovaIndicePrimaFasciaPrenotabile(
+                fasce, oggi.plusDays(1), LocalDateTime.of(oggi, LocalTime.of(20, 23))));
+        assertEquals(-1, FXPrenotazioneView.trovaIndicePrimaFasciaPrenotabile(
+                fasce, oggi.minusDays(1), LocalDateTime.of(oggi, LocalTime.of(10, 0))));
+        assertEquals(0, FXPrenotazioneView.trovaIndicePrimaFasciaPrenotabile(
+                fasce, null, LocalDateTime.of(oggi, LocalTime.of(10, 0))));
+        assertEquals(-1, FXPrenotazioneView.trovaIndicePrimaFasciaPrenotabile(
+                null, oggi, LocalDateTime.of(oggi, LocalTime.of(10, 0))));
+        assertEquals(-1, FXPrenotazioneView.trovaIndicePrimaFasciaPrenotabile(
+                fasce, oggi, null));
+
+        FXPrenotazioneView.SelezioneIniziale oggiSera = FXPrenotazioneView.calcolaDataEFasciaIniziale(
+                fasce, oggi, LocalDateTime.of(oggi, LocalTime.of(20, 23)));
+        assertEquals(oggi, oggiSera.data());
+        assertEquals(2, oggiSera.indiceFascia());
+
+        FXPrenotazioneView.SelezioneIniziale dopoChiusura = FXPrenotazioneView.calcolaDataEFasciaIniziale(
+                fasce, null, LocalDateTime.of(oggi, LocalTime.of(22, 15)));
+        assertEquals(oggi.plusDays(1), dopoChiusura.data());
+        assertEquals(0, dopoChiusura.indiceFascia());
+
+        FXPrenotazioneView.SelezioneIniziale vuota = FXPrenotazioneView.calcolaDataEFasciaIniziale(
+                List.of(), oggi, LocalDateTime.of(oggi, LocalTime.of(22, 15)));
+        assertEquals(-1, vuota.indiceFascia());
+        FXPrenotazioneView.SelezioneIniziale nullFasce = FXPrenotazioneView.calcolaDataEFasciaIniziale(
+                null, oggi, LocalDateTime.of(oggi, LocalTime.of(22, 15)));
+        assertEquals(-1, nullFasce.indiceFascia());
+        FXPrenotazioneView.SelezioneIniziale dataFuturaVuota = FXPrenotazioneView.calcolaDataEFasciaIniziale(
+                List.of(), oggi.plusDays(2), LocalDateTime.of(oggi, LocalTime.of(22, 15)));
+        assertEquals(-1, dataFuturaVuota.indiceFascia());
     }
 }

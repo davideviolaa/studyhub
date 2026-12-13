@@ -256,10 +256,8 @@ public class Prenotazione {
         if (stato != StatoPrenotazione.ATTIVA || istanteCorrente == null) {
             return false;
         }
-        if (!dataSessione.equals(istanteCorrente.toLocalDate())) {
-            return false;
-        }
-        if (!fasciaOraria.includeOrario(istanteCorrente.toLocalTime())) {
+        LocalDateTime fineSessione = LocalDateTime.of(dataSessione, fasciaOraria.getOraFine());
+        if (istanteCorrente.isAfter(fineSessione)) {
             return false;
         }
         this.stato = StatoPrenotazione.COMPLETATA;

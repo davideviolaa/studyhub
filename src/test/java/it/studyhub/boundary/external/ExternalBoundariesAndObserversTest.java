@@ -43,11 +43,9 @@ class ExternalBoundariesAndObserversTest {
         assertTrue(gateway.elaboraPagamento(valido));
         assertEquals(1, gateway.getPagamentiElaborati().size());
 
-        PagamentoBean cartaRifiutata = new PagamentoBean("BOZZA-2", 10.0, "RIFIUTATA", "TOK-1");
-        PagamentoBean tokenFail = new PagamentoBean("BOZZA-3", 10.0, "CARTA", "FAIL-99");
-        PagamentoBean invalido = new PagamentoBean("", 10.0, "CARTA", "TOK-2");
+        PagamentoBean tokenFail = new PagamentoBean("BOZZA-3", 10.0, "Carta di Credito / Debito", "FAIL-99");
+        PagamentoBean invalido = new PagamentoBean("", 10.0, "Carta di Credito / Debito", "TOK-2");
         assertThrows(PagamentoException.class, () -> gateway.elaboraPagamento(null));
-        assertThrows(PagamentoException.class, () -> gateway.elaboraPagamento(cartaRifiutata));
         assertThrows(PagamentoException.class, () -> gateway.elaboraPagamento(tokenFail));
         assertThrows(PagamentoException.class, () -> gateway.elaboraPagamento(invalido));
 

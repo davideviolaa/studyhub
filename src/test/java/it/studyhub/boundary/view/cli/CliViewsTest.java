@@ -70,14 +70,14 @@ class CliViewsTest {
         String script = String.join("\n",
                 "9",                                        // scelta non valida
                 "2",                                        // Registrati
-                "Giulia", "Verdi", "giulia.verdi@uniroma2.it", "Giulia123!", "0399111", "Tor Vergata",
+                "Giulia", "Verdi", "giulia.verdi@uniroma2.it", "Giulia123!",
                 "1", EMAIL_MARIO, "PasswordSbagliata",      // login fallito
                 "1", EMAIL_MARIO, PASS_MARIO,               // login riuscito
                 "1",                                        // Prenota Postazione
                 "AULA-TV1", DATA_FUTURA, "09:00", "13:00",  // selezione parametri
                 "1", "EXT-MON",                             // aggiungi servizio extra
                 "2", "STUDY2",                              // applica codice sconto
-                "3", "CARTA", "TOK-CLI",                    // paga e conferma
+                "3", "1", "Mario Rossi", "4111111111111234", "12/28", "123", // carta di credito
                 "3",                                        // comunicazioni (vuote)
                 "0",                                        // logout
                 "0"                                         // esci
@@ -96,7 +96,7 @@ class CliViewsTest {
         assertTrue(text.contains("Autenticazione fallita"));
         assertTrue(text.contains("PRENOTAZIONE CONFERMATA"));
         assertTrue(text.contains("AVVISO EMAIL"));
-        assertEquals(1, DAOFactory.getInstance().createPrenotazioneDAO().findByStudente("0312345").size());
+        assertEquals(1, DAOFactory.getInstance().createPrenotazioneDAO().findByStudente(EMAIL_MARIO).size());
     }
 
     @Test
@@ -107,13 +107,13 @@ class CliViewsTest {
 
         String prenotaScript = String.join("\n",
                 "AULA-TV1", DATA_FUTURA, "14:00", "18:00",
-                "3", "CARTA", "TOK-1"
+                "3", "2", EMAIL_MARIO
         ) + "\n";
         StringWriter prenotaOut = new StringWriter();
         CliIo ioPren = new CliIo(new BufferedReader(new StringReader(prenotaScript)), new PrintWriter(prenotaOut, true));
         new CliPrenotazioneView(ioPren).display();
 
-        List<Prenotazione> lista = DAOFactory.getInstance().createPrenotazioneDAO().findByStudente("0312345");
+        List<Prenotazione> lista = DAOFactory.getInstance().createPrenotazioneDAO().findByStudente(EMAIL_MARIO);
         String codice = lista.getFirst().getCodiceUnivoco();
 
         String gestioneScript = String.join("\n",
@@ -191,7 +191,12 @@ class CliViewsTest {
         String cancelScript = String.join("\n",
                 "AULA-TV1", DATA_FUTURA, "09:00", "13:00",
                 "2", "CODICE-BAD",
-                "3", "RIFIUTATA", "T1",
+                "3", "PAYPAL", "",
+                "3", "2", "email-non-valida",
+                "3", "1", "", "4111111111111234", "12/28", "123",
+                "3", "1", "Mario", "123", "12/28", "123",
+                "3", "1", "Mario", "4111111111111234", "", "123",
+                "3", "1", "Mario", "4111111111111234", "12/28", "1",
                 "0"
         ) + "\n";
         StringWriter cancelOut = new StringWriter();

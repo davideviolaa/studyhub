@@ -41,7 +41,6 @@ class DemoDAOTest {
 
     private static final String EMAIL_MARIO = "mario.rossi@uniroma2.it";
     private static final String CODICE_TV1 = "AULA-TV1";
-    private static final String MATRICOLA_MARIO = "0312345";
 
     private DAOFactory factory;
 
@@ -68,9 +67,6 @@ class DemoDAOTest {
 
         assertInstanceOf(Studente.class, mario);
         assertNotNull(laura);
-        assertTrue(utenteDAO.existsByMatricola(MATRICOLA_MARIO));
-        assertFalse(utenteDAO.existsByMatricola("9999999"));
-        assertFalse(utenteDAO.existsByMatricola("  "));
         assertNull(utenteDAO.findByEmail(null));
         assertEquals(1, utenteDAO.findAllStudenti().size());
     }
@@ -119,12 +115,13 @@ class DemoDAOTest {
 
         assertNull(prenotazioneDAO.findByCodice(" "));
         assertTrue(prenotazioneDAO.findByStudente(null).isEmpty());
+        assertTrue(prenotazioneDAO.findByStudente("   ").isEmpty());
         assertTrue(prenotazioneDAO.findByAula("").isEmpty());
 
         Prenotazione trovata = prenotazioneDAO.findByCodice(codice);
         assertNotNull(trovata);
         assertEquals(9.0, trovata.getImportoTotale());
-        assertEquals(1, prenotazioneDAO.findByStudente(MATRICOLA_MARIO).size());
+        assertEquals(1, prenotazioneDAO.findByStudente(EMAIL_MARIO).size());
         assertEquals(1, prenotazioneDAO.findByAula(CODICE_TV1).size());
 
         prenotazioneDAO.updateStato(codice, StatoPrenotazione.COMPLETATA);
@@ -135,7 +132,7 @@ class DemoDAOTest {
         assertEquals(1, completata.getServiziExtra().size());
         assertEquals("STUDY2", completata.getCodiceSconto().getCodice());
         assertEquals(9.0, completata.getImportoTotale());
-        List<Prenotazione> elenco = prenotazioneDAO.findByStudente(MATRICOLA_MARIO);
+        List<Prenotazione> elenco = prenotazioneDAO.findByStudente(EMAIL_MARIO);
         assertEquals(1, elenco.size());
     }
 

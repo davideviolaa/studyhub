@@ -50,7 +50,6 @@ class FileSystemDAOTest {
 
     private static final String EMAIL_MARIO = "mario.rossi@uniroma2.it";
     private static final String CODICE_TV1 = "AULA-TV1";
-    private static final String MATRICOLA_MARIO = "0312345";
 
     @TempDir
     Path tempDir;
@@ -107,8 +106,6 @@ class FileSystemDAOTest {
         Utente laura = utenteDAO.findByEmail("laura.bianchi@studyhub.it");
         assertInstanceOf(Studente.class, mario);
         assertInstanceOf(Gestore.class, laura);
-        assertTrue(utenteDAO.existsByMatricola(MATRICOLA_MARIO));
-        assertFalse(utenteDAO.existsByMatricola("0000000"));
         assertEquals(1, utenteDAO.findAllStudenti().size());
 
         mario.setNome("Mario Aggiornato");
@@ -123,7 +120,7 @@ class FileSystemDAOTest {
         AulaStudio aula = aulaDAO.findByCodice(CODICE_TV1);
         assertNotNull(aula);
         assertEquals(3, aula.getPostazioni().size());
-        assertEquals(2, aula.getFasceOrarie().size());
+        assertEquals(3, aula.getFasceOrarie().size());
         assertEquals(3, aula.getServiziExtra().size());
 
         aula.disattiva();
@@ -161,7 +158,9 @@ class FileSystemDAOTest {
         assertEquals(9.0, ricaricata.getImportoTotale());
         assertEquals(1, ricaricata.getServiziExtra().size());
         assertEquals("STUDY2", ricaricata.getCodiceSconto().getCodice());
-        assertEquals(1, prenotazioneDAO.findByStudente(MATRICOLA_MARIO).size());
+        assertTrue(prenotazioneDAO.findByStudente("   ").isEmpty());
+        assertTrue(prenotazioneDAO.findByStudente("altro@uniroma2.it").isEmpty());
+        assertEquals(1, prenotazioneDAO.findByStudente(EMAIL_MARIO).size());
         assertEquals(1, prenotazioneDAO.findByAula(CODICE_TV1).size());
 
         prenotazioneDAO.updateStato(codice, StatoPrenotazione.COMPLETATA);
@@ -177,7 +176,6 @@ class FileSystemDAOTest {
     @Test
     void fsDaoGestisceInputVuotiEFileCorrotti() throws IOException {
         assertNull(utenteDAO.findByEmail(" "));
-        assertFalse(utenteDAO.existsByMatricola(null));
         assertNull(aulaDAO.findByCodice(null));
         assertTrue(aulaDAO.findByGestore("").isEmpty());
         assertNull(codiceScontoDAO.findByCodice(" "));
@@ -195,7 +193,7 @@ class FileSystemDAOTest {
 
         Path scontiCorrotto = tempDir.resolve("codici_sconto.csv");
         Files.writeString(scontiCorrotto,
-                "header\nBAD;BUONO;INVALIDO;2.0;;2027-01-01;true\n",
+                "header\nBAD;BUONO;INVALIDO;2.0;2027-01-01;true\n",
                 StandardCharsets.UTF_8);
         assertThrows(DAOException.class, () -> codiceScontoDAO.findByCodice("BAD"));
     }

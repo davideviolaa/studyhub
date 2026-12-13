@@ -9,9 +9,7 @@ public record RegistrazioneBean(
         String nome,
         String cognome,
         String email,
-        String password,
-        String matricola,
-        String universita) {
+        String password) {
 
     private static final int MIN_PASSWORD_LEN = 6;
 
@@ -24,9 +22,6 @@ public record RegistrazioneBean(
         }
         if (password == null || password.length() < MIN_PASSWORD_LEN) {
             throw new ValidazioneException("La password deve contenere almeno " + MIN_PASSWORD_LEN + " caratteri");
-        }
-        if (isBlank(matricola) || isBlank(universita)) {
-            throw new ValidazioneException("Matricola e universita' sono obbligatorie");
         }
     }
 

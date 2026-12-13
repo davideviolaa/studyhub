@@ -58,7 +58,6 @@ class JdbcDAOTest {
 
     private static final String EMAIL_MARIO = "mario.rossi@uniroma2.it";
     private static final String CODICE_TV1 = "AULA-TV1";
-    private static final String MATRICOLA_MARIO = "0312345";
 
     private UtenteDAO utenteDAO;
     private AulaStudioDAO aulaDAO;
@@ -109,8 +108,6 @@ class JdbcDAOTest {
         Utente laura = utenteDAO.findByEmail("laura.bianchi@studyhub.it");
         assertInstanceOf(Studente.class, mario);
         assertInstanceOf(Gestore.class, laura);
-        assertTrue(utenteDAO.existsByMatricola(MATRICOLA_MARIO));
-        assertFalse(utenteDAO.existsByMatricola("9999999"));
         assertEquals(1, utenteDAO.findAllStudenti().size());
 
         assertEquals(2, aulaDAO.findAllAttive().size());
@@ -121,10 +118,9 @@ class JdbcDAOTest {
 
     @Test
     void jdbcUtenteEAulaStudioECodiceScontoSupportanoUpsertEQuery() {
-        Studente nuovo = new Studente("Giulia", "Verdi", "giulia.verdi@uniroma2.it", "Pass123!",
-                "0399999", "Tor Vergata");
+        Studente nuovo = new Studente("Giulia", "Verdi", "giulia.verdi@uniroma2.it", "Pass123!");
         utenteDAO.save(nuovo);
-        nuovo.setUniversita("Sapienza");
+        nuovo.setCognome("Verdi-Bianchi");
         utenteDAO.save(nuovo);
 
         Gestore nuovoGestore = new Gestore("Marco", "Neri", "marco.neri@studyhub.it", "Gest123!",
@@ -134,7 +130,7 @@ class JdbcDAOTest {
 
         Studente ricaricato = (Studente) utenteDAO.findByEmail("giulia.verdi@uniroma2.it");
         assertNotNull(ricaricato);
-        assertEquals("Sapienza", ricaricato.getUniversita());
+        assertEquals("Verdi-Bianchi", ricaricato.getCognome());
         assertEquals(2, utenteDAO.findAllStudenti().size());
 
         AulaStudio nuovaAula = new AulaStudio("AULA-NEW", "Nuova Aula", "Via Roma 10",
@@ -146,6 +142,7 @@ class JdbcDAOTest {
         aulaDAO.saveOrUpdate(nuovaAula);
         aulaDAO.associaGestore("OP-02", "AULA-NEW");
         assertEquals(1, aulaDAO.findByGestore("OP-02").size());
+        assertTrue(prenotazioneDAO.findByStudente("   ").isEmpty());
 
         AulaStudio aula = aulaDAO.findByCodice(CODICE_TV1);
         assertNotNull(aula);
@@ -159,7 +156,7 @@ class JdbcDAOTest {
         assertEquals(4, aggiornata.getPostazioni().size());
 
         CodiceSconto promo = new CodiceSconto("ESTATE10", "BUONO", TipoSconto.PERCENTUALE,
-                10.0, null, LocalDate.of(2027, 9, 30), true);
+                10.0, LocalDate.of(2027, 9, 30), true);
         codiceScontoDAO.save(promo);
         codiceScontoDAO.save(promo);
         codiceScontoDAO.markAsUsed("ESTATE10");
@@ -187,7 +184,7 @@ class JdbcDAOTest {
         assertEquals(9.0, ricaricata.getImportoTotale());
         assertEquals(1, ricaricata.getServiziExtra().size());
         assertEquals("STUDY2", ricaricata.getCodiceSconto().getCodice());
-        assertEquals(1, prenotazioneDAO.findByStudente(MATRICOLA_MARIO).size());
+        assertEquals(1, prenotazioneDAO.findByStudente(EMAIL_MARIO).size());
         assertEquals(1, prenotazioneDAO.findByAula(CODICE_TV1).size());
 
         prenotazioneDAO.updateStato(codice, StatoPrenotazione.CANCELLATA);
@@ -245,7 +242,6 @@ class JdbcDAOTest {
     @Test
     void jdbcDaoGestisceInputNullOVuotiSenzaErrori() {
         assertNull(utenteDAO.findByEmail(null));
-        assertFalse(utenteDAO.existsByMatricola(" "));
         assertNull(aulaDAO.findByCodice(" "));
         assertTrue(aulaDAO.findByGestore(null).isEmpty());
         assertNull(codiceScontoDAO.findByCodice(""));

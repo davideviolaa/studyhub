@@ -247,6 +247,13 @@ public class FXGestioneAuleView extends AbstractFxView implements GestioneAuleVi
                     + " (Postazione " + esito.codicePostazione() + ")";
             mostraEsitoOperazione(true, msg);
             registraMessaggio(msg, checkInEsitoLabel, STYLE_OK);
+            if (checkInCodiceField != null) {
+                checkInCodiceField.clear();
+            }
+            popolaListView(observerFeedListView, formattaEventiObserver());
+            if (aulaMonitorCombo != null && aulaMonitorCombo.getValue() != null) {
+                caricaMonitoraggio(aulaMonitorCombo.getValue());
+            }
             return esito;
         } catch (StudyHubException e) {
             mostraEsitoOperazione(false, e.getMessage());
@@ -299,6 +306,9 @@ public class FXGestioneAuleView extends AbstractFxView implements GestioneAuleVi
         popolaComboBox(extraTipoCombo, List.of("FISSA", "ORARIA"));
         popolaComboBox(comTipoCombo, List.of("AVVISO", "INFO", "URGENZA"));
         caricaAuleGestite();
+        if (aulaMonitorCombo.getValue() != null) {
+            caricaMonitoraggio(aulaMonitorCombo.getValue());
+        }
     }
 
     @FXML

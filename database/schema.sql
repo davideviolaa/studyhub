@@ -7,8 +7,8 @@ CREATE TABLE IF NOT EXISTS utenti (
     cognome VARCHAR(80) NOT NULL,
     password VARCHAR(255) NOT NULL,
     attivo BOOLEAN NOT NULL DEFAULT TRUE,
-    codice_identificativo VARCHAR(64) NOT NULL,
-    dettaglio VARCHAR(120) NOT NULL
+    codice_identificativo VARCHAR(64) NOT NULL DEFAULT '',
+    dettaglio VARCHAR(120) NOT NULL DEFAULT ''
 );
 
 CREATE TABLE IF NOT EXISTS aule_studio (
@@ -64,7 +64,6 @@ CREATE TABLE IF NOT EXISTS codici_sconto (
     tipologia VARCHAR(40) NOT NULL,
     tipo_sconto VARCHAR(20) NOT NULL,
     valore_sconto DECIMAL(10, 2) NOT NULL,
-    universita_convenzionata VARCHAR(120),
     data_scadenza DATE NOT NULL,
     utilizzabile BOOLEAN NOT NULL DEFAULT TRUE
 );

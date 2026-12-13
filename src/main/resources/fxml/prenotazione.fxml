@@ -59,11 +59,22 @@
                     </VBox>
 
                     <VBox styleClass="card">
-                        <Label text="3. Pagamento e Conferma" styleClass="section-title"/>
-                        <HBox spacing="10">
-                            <ComboBox fx:id="metodoPagamentoCombo" prefWidth="160"/>
-                            <TextField fx:id="tokenField" promptText="Riferimento transazione" HBox.hgrow="ALWAYS"/>
-                        </HBox>
+                        <Label text="3. Metodo di Pagamento e Conferma" styleClass="section-title"/>
+                        <ComboBox fx:id="metodoPagamentoCombo" prefWidth="240"/>
+
+                        <VBox fx:id="cartaBox" spacing="8">
+                            <TextField fx:id="intestatarioField" promptText="Intestatario della carta (es. Mario Rossi)"/>
+                            <TextField fx:id="numeroCartaField" promptText="Numero carta (16 cifre)"/>
+                            <HBox spacing="10">
+                                <TextField fx:id="scadenzaField" promptText="Scadenza (MM/AA)" prefWidth="160"/>
+                                <TextField fx:id="cvcField" promptText="CVC (3 cifre)" prefWidth="120"/>
+                            </HBox>
+                        </VBox>
+
+                        <VBox fx:id="paypalBox" spacing="8" visible="false" managed="false">
+                            <TextField fx:id="paypalEmailField" promptText="Email account PayPal"/>
+                        </VBox>
+
                         <HBox spacing="10">
                             <Button text="Annulla Procedura" styleClass="secondary-button"
                                     onAction="#onAnnullaClick"/>

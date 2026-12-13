@@ -41,9 +41,7 @@ public class JdbcPrenotazioneDAO implements PrenotazioneDAO {
     private static final String SQL_FIND_BY_CODICE =
             SELECT_PRENOTAZIONE_COLS + "WHERE UPPER(p.codice_univoco) = ?";
     private static final String SQL_FIND_BY_STUDENTE =
-            SELECT_PRENOTAZIONE_COLS
-                    + "INNER JOIN utenti u ON LOWER(p.email_studente) = LOWER(u.email) "
-                    + "WHERE u.ruolo = ? AND UPPER(u.codice_identificativo) = ?";
+            SELECT_PRENOTAZIONE_COLS + "WHERE LOWER(p.email_studente) = ?";
     private static final String SQL_FIND_BY_AULA =
             SELECT_PRENOTAZIONE_COLS + "WHERE UPPER(p.codice_aula) = ?";
 
@@ -96,15 +94,14 @@ public class JdbcPrenotazioneDAO implements PrenotazioneDAO {
     }
 
     @Override
-    public List<Prenotazione> findByStudente(String matricola) {
-        if (matricola == null || matricola.isBlank()) {
+    public List<Prenotazione> findByStudente(String emailStudente) {
+        if (emailStudente == null || emailStudente.isBlank()) {
             return List.of();
         }
         Connection conn = connectionManager.getConnection();
         List<Prenotazione> result = new ArrayList<>();
         try (PreparedStatement ps = conn.prepareStatement(SQL_FIND_BY_STUDENTE)) {
-            ps.setString(1, Studente.RUOLO);
-            ps.setString(2, matricola.trim().toUpperCase(Locale.ROOT));
+            ps.setString(1, emailStudente.trim().toLowerCase(Locale.ROOT));
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     result.add(hydratePrenotazione(conn, rs));
@@ -112,7 +109,7 @@ public class JdbcPrenotazioneDAO implements PrenotazioneDAO {
             }
             return result;
         } catch (SQLException e) {
-            throw new DAOException("Errore JDBC durante il recupero delle prenotazioni dello studente: " + matricola, e);
+            throw new DAOException("Errore JDBC durante il recupero delle prenotazioni dello studente: " + emailStudente, e);
         }
     }
 

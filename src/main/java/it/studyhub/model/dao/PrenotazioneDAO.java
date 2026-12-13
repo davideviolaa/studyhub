@@ -12,7 +12,7 @@ public interface PrenotazioneDAO {
 
     Prenotazione findByCodice(String codiceUnivoco);
 
-    List<Prenotazione> findByStudente(String matricola);
+    List<Prenotazione> findByStudente(String emailStudente);
 
     List<Prenotazione> findByAula(String codiceAula);
 

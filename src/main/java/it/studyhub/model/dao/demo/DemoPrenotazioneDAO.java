@@ -26,13 +26,13 @@ public class DemoPrenotazioneDAO implements PrenotazioneDAO {
     }
 
     @Override
-    public List<Prenotazione> findByStudente(String matricola) {
-        if (matricola == null || matricola.isBlank()) {
+    public List<Prenotazione> findByStudente(String emailStudente) {
+        if (emailStudente == null || emailStudente.isBlank()) {
             return List.of();
         }
-        String target = matricola.trim();
+        String target = emailStudente.trim();
         return store.values().stream()
-                .filter(p -> p.getStudente().haMatricola(target))
+                .filter(p -> p.getStudente().haEmail(target))
                 .toList();
     }
 
@@ -79,5 +79,6 @@ public class DemoPrenotazioneDAO implements PrenotazioneDAO {
                 .timestampCreazione(esistente.getTimestampCreazione())
                 .build();
         store.put(codiceUnivoco.trim().toUpperCase(Locale.ROOT), aggiornata);
+        aggiornata.getAulaStudio().registraPrenotazione(aggiornata);
     }
 }

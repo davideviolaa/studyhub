@@ -9,11 +9,11 @@ Applicazione desktop per la ricerca, prenotazione, personalizzazione e gestione 
 ## Funzionalità Principali (11 Casi d'Uso)
 
 ### Area Studente
-1. **Registrati** (`RegistrazioneController`): creazione account studente con controllo unicità email e matricola.
+1. **Registrati** (`RegistrazioneController`): creazione account studente con controllo unicità email.
 2. **Login / Logout** (`LoginController`): autenticazione multi-ruolo con gestione sessione isolata per utente.
 3. **Prenota Postazione** (`PrenotaPostazioneController`): consultazione aule attive, verifica disponibilità per data/fascia, creazione bozza provvisoria, pagamento tramite gateway esterno simulato e generazione codice univoco di check-in (`SH-...`).
 4. **Richiedi Servizi Extra** (`RichiediServiziExtraController`): aggiunta dinamica di dotazioni extra a tariffa fissa o oraria con ricalcolo immediato del totale.
-5. **Applica Codice Sconto** (`ApplicaCodiceScontoController`): validazione e applicazione di buoni o convenzioni universitarie (importo fisso o percentuale).
+5. **Applica Codice Sconto** (`ApplicaCodiceScontoController`): validazione e applicazione di buoni o convenzioni (importo fisso o percentuale).
 6. **Gestisci Prenotazioni** (`GestisciPrenotazioniController`): consultazione prenotazioni attive e storico, visualizzazione codice check-in e cancellazione con storno automatico (fino a 2 ore prima dell'inizio).
 7. **Inserisci Recensione** (`InserisciRecensioneController`): pubblicazione valutazioni (1–5) e commenti su sessioni completate.
 
@@ -71,10 +71,8 @@ db.password=LA_TUA_PASSWORD
 ### Credenziali Demo Precaricate
 | Ruolo | Email | Password | Note |
 |---|---|---|---|
-| **Studente** | `mario.rossi@uniroma2.it` | `Studente123!` | Codici sconto: `STUDY2` (-2,00 €), `TORV20` (-20% Tor Vergata) |
+| **Studente** | `mario.rossi@uniroma2.it` | `Studente123!` | Codici sconto: `STUDY2` (-2,00 €), `TORV20` (-20%) |
 | **Gestore** | `laura.bianchi@studyhub.it` | `Gestore123!` | Gestisce `AULA-TV1` e `AULA-CEN` |
-
-*(Per simulare un rifiuto del gateway pagamenti in fase di prenotazione, selezionare metodo `RIFIUTATA` oppure inserire un token che inizi con `FAIL`).*
 
 ---
 

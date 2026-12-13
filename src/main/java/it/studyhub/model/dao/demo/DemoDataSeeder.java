@@ -31,8 +31,7 @@ public final class DemoDataSeeder {
     }
 
     public static void seed(UtenteDAO utenteDAO, AulaStudioDAO aulaDAO, CodiceScontoDAO codiceScontoDAO) {
-        Studente mario = new Studente("Mario", "Rossi", "mario.rossi@uniroma2.it", "Studente123!",
-                "0312345", "Tor Vergata");
+        Studente mario = new Studente("Mario", "Rossi", "mario.rossi@uniroma2.it", "Studente123!");
         Gestore laura = new Gestore("Laura", "Bianchi", "laura.bianchi@studyhub.it", "Gestore123!",
                 "OP-01", "0672590001");
 
@@ -51,9 +50,9 @@ public final class DemoDataSeeder {
         aulaDAO.associaGestore(laura.getCodiceOperatore(), aulaCentro.getCodiceAula());
 
         codiceScontoDAO.save(new CodiceSconto("STUDY2", "BUONO", TipoSconto.IMPORTO_FISSO,
-                2.00, null, LocalDate.of(2027, 12, 31), true));
+                2.00, LocalDate.of(2027, 12, 31), true));
         codiceScontoDAO.save(new CodiceSconto("TORV20", "CONVENZIONE", TipoSconto.PERCENTUALE,
-                20.0, "Tor Vergata", LocalDate.of(2027, 12, 31), true));
+                20.0, LocalDate.of(2027, 12, 31), true));
     }
 
     private static AulaStudio creaAulaTorVergata() {
@@ -62,6 +61,7 @@ public final class DemoDataSeeder {
                 List.of("Wi-Fi Fibra", "Prese USB-C", "Climatizzazione"));
         aula.aggiungiOAggiornaFasciaOraria(new FasciaOraria(LocalTime.of(9, 0), LocalTime.of(13, 0), 1.0));
         aula.aggiungiOAggiornaFasciaOraria(new FasciaOraria(LocalTime.of(14, 0), LocalTime.of(18, 0), 1.0));
+        aula.aggiungiOAggiornaFasciaOraria(new FasciaOraria(LocalTime.of(18, 0), LocalTime.of(22, 0), 1.0));
         aula.aggiungiOAggiornaPostazione(new Postazione("A1", ZONA_SILENZIOSA, DOTAZIONE_STANDARD));
         aula.aggiungiOAggiornaPostazione(new Postazione("A2", ZONA_SILENZIOSA, DOTAZIONE_STANDARD));
         aula.aggiungiOAggiornaPostazione(new Postazione("B3", "Zona Finestra", "Presa USB-C e leggio"));
@@ -80,6 +80,7 @@ public final class DemoDataSeeder {
                 List.of("Wi-Fi", "Area Relax", "Stampante"));
         aula.aggiungiOAggiornaFasciaOraria(new FasciaOraria(LocalTime.of(9, 0), LocalTime.of(13, 0), 1.0));
         aula.aggiungiOAggiornaFasciaOraria(new FasciaOraria(LocalTime.of(14, 0), LocalTime.of(18, 0), 1.0));
+        aula.aggiungiOAggiornaFasciaOraria(new FasciaOraria(LocalTime.of(18, 0), LocalTime.of(22, 0), 1.0));
         aula.aggiungiOAggiornaPostazione(new Postazione("C1", ZONA_SILENZIOSA, DOTAZIONE_STANDARD));
         aula.aggiungiOAggiornaPostazione(new Postazione("C2", "Zona Gruppi", "Lavagna condivisa"));
         aula.aggiungiOAggiornaServizioExtra(new ServizioExtra("EXT-KIT", "Kit cancelleria",

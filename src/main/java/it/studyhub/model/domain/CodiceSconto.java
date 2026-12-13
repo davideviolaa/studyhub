@@ -7,7 +7,7 @@ import java.util.Locale;
 import java.util.Objects;
 
 /**
- * Entity di dominio che rappresenta un codice promozionale o una convenzione universitaria.
+ * Entity di dominio che rappresenta un codice promozionale o una convenzione.
  */
 public class CodiceSconto {
 
@@ -17,21 +17,17 @@ public class CodiceSconto {
     private final String tipologia;
     private final TipoSconto tipoSconto;
     private final double valoreSconto;
-    private final String universitaConvenzionata;
     private final LocalDate dataScadenza;
     private boolean utilizzabile;
 
     public CodiceSconto(String codice, String tipologia, TipoSconto tipoSconto, double valoreSconto,
-                        String universitaConvenzionata, LocalDate dataScadenza, boolean utilizzabile) {
+                        LocalDate dataScadenza, boolean utilizzabile) {
         this.codice = Objects.requireNonNull(codice, "Il codice sconto non puo' essere null")
                 .trim().toUpperCase(Locale.ROOT);
         this.tipologia = tipologia != null ? tipologia.trim() : "";
         this.tipoSconto = Objects.requireNonNull(tipoSconto, "Il tipo sconto non puo' essere null");
         validaValoreSconto(tipoSconto, valoreSconto);
         this.valoreSconto = arrotondaEuro(valoreSconto);
-        this.universitaConvenzionata = (universitaConvenzionata == null || universitaConvenzionata.isBlank())
-                ? null
-                : universitaConvenzionata.trim();
         this.dataScadenza = Objects.requireNonNull(dataScadenza, "La data di scadenza non puo' essere null");
         this.utilizzabile = utilizzabile;
     }
@@ -46,13 +42,10 @@ public class CodiceSconto {
     }
 
     public boolean isValidoPer(LocalDate dataCorrente, Studente studente) {
-        if (!utilizzabile || dataCorrente == null || studente == null) {
+        if (!utilizzabile || dataCorrente == null || studente == null || !studente.isAttivo()) {
             return false;
         }
-        if (dataCorrente.isAfter(dataScadenza)) {
-            return false;
-        }
-        return universitaConvenzionata == null || studente.verificaConvenzione(universitaConvenzionata);
+        return !dataCorrente.isAfter(dataScadenza);
     }
 
     public double calcolaRiduzione(double importo) {
@@ -87,10 +80,6 @@ public class CodiceSconto {
 
     public double getValoreSconto() {
         return valoreSconto;
-    }
-
-    public String getUniversitaConvenzionata() {
-        return universitaConvenzionata;
     }
 
     public LocalDate getDataScadenza() {

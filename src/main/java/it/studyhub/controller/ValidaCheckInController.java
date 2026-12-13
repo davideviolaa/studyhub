@@ -55,8 +55,11 @@ public class ValidaCheckInController {
                 ? istanteCorrente
                 : LocalDateTime.now(ZoneId.systemDefault());
         if (!prenotazione.validaIngresso(riferimento)) {
-            throw new OperazioneNonConsentitaException(
-                    "Check-in rifiutato: prenotazione non attiva oppure data/fascia oraria non corrispondente");
+            String motivo = prenotazione.getStato() == StatoPrenotazione.ATTIVA
+                    ? "sessione gia' terminata (" + prenotazione.getDataSessione()
+                            + " " + prenotazione.getFasciaOraria().formattaIntervallo() + ")"
+                    : "stato attuale " + prenotazione.getStato();
+            throw new OperazioneNonConsentitaException("Check-in rifiutato: " + motivo);
         }
 
         prenotazioneDAO.updateStato(prenotazione.getCodiceUnivoco(), StatoPrenotazione.COMPLETATA);

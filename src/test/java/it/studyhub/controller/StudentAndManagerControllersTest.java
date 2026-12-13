@@ -125,16 +125,20 @@ class StudentAndManagerControllersTest {
         assertThrows(OperazioneNonConsentitaException.class,
                 () -> recensioneController.pubblicaRecensione(sidMario, recPrima));
 
-        LocalDateTime fuoriOrario = LocalDateTime.of(DATA_SESSIONE, LocalTime.of(19, 0));
+        LocalDateTime sessioneScaduta = LocalDateTime.of(DATA_SESSIONE, LocalTime.of(19, 0));
         assertThrows(OperazioneNonConsentitaException.class,
-                () -> checkInController.verificaEValidaCheckIn(sidLaura, codice, fuoriOrario));
+                () -> checkInController.verificaEValidaCheckIn(sidLaura, codice, sessioneScaduta));
         assertThrows(OperazioneNonConsentitaException.class,
-                () -> checkInController.verificaEValidaCheckIn(sidLaura, "SH-INESISTENTE", fuoriOrario));
+                () -> checkInController.verificaEValidaCheckIn(sidLaura, "SH-INESISTENTE", sessioneScaduta));
 
-        LocalDateTime orarioValido = LocalDateTime.of(DATA_SESSIONE, LocalTime.of(10, 0));
-        CheckInBean esitoCheckIn = checkInController.verificaEValidaCheckIn(sidLaura, codice, orarioValido);
+        // Check-in valido anche prima o durante la sessione attiva (non scaduta)
+        CheckInBean esitoCheckIn = checkInController.verificaEValidaCheckIn(sidLaura, codice);
         assertTrue(esitoCheckIn.accessoValidato());
         assertEquals("COMPLETATA", esitoCheckIn.stato());
+
+        // Seconda validazione dello stesso codice deve fallire
+        assertThrows(OperazioneNonConsentitaException.class,
+                () -> checkInController.verificaEValidaCheckIn(sidLaura, codice));
 
         RecensioneBean recValida = new RecensioneBean(codice, 5, "Aula silenziosa e ben attrezzata");
         recensioneController.pubblicaRecensione(sidMario, recValida);

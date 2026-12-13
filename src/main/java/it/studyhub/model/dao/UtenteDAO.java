@@ -12,8 +12,6 @@ public interface UtenteDAO {
 
     Utente findByEmail(String email);
 
-    boolean existsByMatricola(String matricola);
-
     List<Studente> findAllStudenti();
 
     void save(Utente utente);
