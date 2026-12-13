@@ -7,11 +7,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/**
- * ConcreteObserver (DP5) che reagisce agli eventi di prenotazione inviando
- * notifiche email tramite {@link APIEmailBoundary} o accodandole in caso
- * di indisponibilita' del servizio esterno (estensione 11a).
- */
+// Observer che invia (o accoda se offline) le email sugli eventi di prenotazione
 public class EmailNotificaObserver implements Observer {
 
     private final PrenotazioneEventManager subject;

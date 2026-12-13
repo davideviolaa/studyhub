@@ -4,9 +4,6 @@ import it.studyhub.model.domain.ServizioExtra;
 
 import java.util.Objects;
 
-/**
- * ConcreteDecorator che aggiunge un servizio extra a tariffa oraria moltiplicato per la durata della fascia.
- */
 public class ServizioExtraOrarioDecorator extends PrenotazioneDecorator {
 
     private final ServizioExtra servizio;

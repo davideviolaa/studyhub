@@ -1,10 +1,10 @@
 package it.studyhub.exception;
 
-/**
- * Segnala il rifiuto della transazione, un timeout o un errore di storno verso l'API Pagamento.
- */
+import java.io.Serial;
+
 public class PagamentoException extends StudyHubException {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     public PagamentoException(String message) {

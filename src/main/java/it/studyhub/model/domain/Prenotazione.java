@@ -18,10 +18,6 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Entity centrale di dominio che modella il ciclo di vita di una prenotazione
- * (da bozza PROVVISORIA ad ATTIVA, fino a COMPLETATA o CANCELLATA).
- */
 public class Prenotazione {
 
     private static final long ORE_LIMITE_CANCELLAZIONE = 2L;
@@ -69,10 +65,6 @@ public class Prenotazione {
         return new Builder(studente, aulaStudio, postazione, dataSessione, fasciaOraria);
     }
 
-    /**
-     * Builder fluido utilizzato per ricostruire una Prenotazione dal layer di persistenza
-     * evitando costruttori con un numero eccessivo di parametri.
-     */
     public static final class Builder {
 
         private String idBozza;

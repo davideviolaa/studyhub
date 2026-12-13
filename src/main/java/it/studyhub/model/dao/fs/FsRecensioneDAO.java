@@ -14,9 +14,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Implementazione FileSystem (CSV) di RecensioneDAO.
- */
 public class FsRecensioneDAO implements RecensioneDAO {
 
     private static final String FILE_NAME = "recensioni.csv";

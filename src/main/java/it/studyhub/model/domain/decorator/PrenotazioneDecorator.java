@@ -2,9 +2,6 @@ package it.studyhub.model.domain.decorator;
 
 import java.util.Objects;
 
-/**
- * Decorator astratto del Design Pattern GoF Decorator per PrenotazioneComponent.
- */
 public abstract class PrenotazioneDecorator implements PrenotazioneComponent {
 
     protected final PrenotazioneComponent component;

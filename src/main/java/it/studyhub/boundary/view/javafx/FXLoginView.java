@@ -14,10 +14,6 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-/**
- * Implementazione JavaFX (FXML) di {@link LoginView} per i casi d'uso
- * Login e Registrati (VOPC 01 e VOPC 02).
- */
 public class FXLoginView extends AbstractFxView implements LoginView {
 
     private static final String FXML_PATH = "/fxml/login.fxml";

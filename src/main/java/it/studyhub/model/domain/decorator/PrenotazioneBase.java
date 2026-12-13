@@ -4,10 +4,6 @@ import it.studyhub.model.domain.Prenotazione;
 
 import java.util.Objects;
 
-/**
- * ConcreteComponent del Design Pattern Decorator: rappresenta la prenotazione base
- * priva di servizi extra e codici sconto.
- */
 public class PrenotazioneBase implements PrenotazioneComponent {
 
     private final Prenotazione prenotazione;

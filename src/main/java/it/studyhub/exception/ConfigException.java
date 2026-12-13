@@ -1,10 +1,10 @@
 package it.studyhub.exception;
 
-/**
- * Eccezione unchecked relativa a errori di lettura o interpretazione della configurazione.
- */
+import java.io.Serial;
+
 public class ConfigException extends RuntimeException {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     public ConfigException(String message) {

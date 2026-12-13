@@ -28,10 +28,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Implementazione JDBC di PrenotazioneDAO con ricostruzione completa
- * dei riferimenti ad Entity di dominio.
- */
 public class JdbcPrenotazioneDAO implements PrenotazioneDAO {
 
     private static final String SELECT_PRENOTAZIONE_COLS =

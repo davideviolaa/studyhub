@@ -8,11 +8,6 @@ import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-/**
- * Rappresenta una singola sessione applicativa autenticata (NON Singleton:
- * ogni utente autenticato possiede la propria istanza di Sessione, gestita
- * dal Singleton SessionManager).
- */
 public final class Sessione {
 
     private final String sessionId;

@@ -13,9 +13,6 @@ import it.studyhub.model.domain.Prenotazione;
 
 import java.util.List;
 
-/**
- * Controller applicativo stateless per il caso d'uso Monitora Prenotazioni (VOPC 10).
- */
 public class MonitoraPrenotazioniController {
 
     public List<DettaglioPrenotazioneBean> recuperaPrenotazioniPerSede(String sessionId, String codiceAula)

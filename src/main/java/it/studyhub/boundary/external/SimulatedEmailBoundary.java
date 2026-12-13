@@ -9,10 +9,7 @@ import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/**
- * Implementazione simulata di {@link APIEmailBoundary} con coda di recupero
- * per gestire l'indisponibilita' temporanea del servizio email (estensione 11a).
- */
+// Servizio email simulato con coda locale di recupero quando non e' disponibile
 public class SimulatedEmailBoundary implements APIEmailBoundary {
 
     private final AtomicBoolean servizioDisponibile = new AtomicBoolean(true);
@@ -58,11 +55,6 @@ public class SimulatedEmailBoundary implements APIEmailBoundary {
         return servizioDisponibile.get();
     }
 
-    /**
-     * Tenta il reinvio di tutte le notifiche accodate quando il servizio torna disponibile.
-     *
-     * @return numero di notifiche inviate con successo dalla coda
-     */
     public int ritentaInvioCoda() {
         if (!servizioDisponibile.get() || codaNotifiche.isEmpty()) {
             return 0;

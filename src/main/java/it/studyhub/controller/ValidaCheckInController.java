@@ -18,9 +18,6 @@ import it.studyhub.observer.TipoEvento;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 
-/**
- * Controller applicativo stateless per il caso d'uso Valida Check-In (VOPC 11).
- */
 public class ValidaCheckInController {
 
     public CheckInBean verificaEValidaCheckIn(String sessionId, String codiceUnivoco)

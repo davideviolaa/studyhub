@@ -6,11 +6,6 @@ import java.io.PrintWriter;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/**
- * Adapter di I/O testuale per tutte le viste CLI.
- * Consente l'esecuzione da terminale senza dipendere direttamente da System.out
- * e rende i flussi interattivi completamente testabili in JUnit 5.
- */
 public final class CliIo {
 
     private final BufferedReader reader;

@@ -13,9 +13,6 @@ import java.time.LocalDate;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Implementazione JDBC di CodiceScontoDAO.
- */
 public class JdbcCodiceScontoDAO implements CodiceScontoDAO {
 
     private static final String SQL_FIND_BY_CODICE =

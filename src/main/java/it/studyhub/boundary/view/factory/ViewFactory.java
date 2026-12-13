@@ -10,10 +10,6 @@ import it.studyhub.config.UiMode;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 
-/**
- * Abstract Factory + Singleton per la doppia interfaccia utente (DP2):
- * disaccoppia il resto dell'applicazione dalla tecnologia di presentazione (JavaFX o CLI).
- */
 public abstract class ViewFactory {
 
     private static final AtomicReference<ViewFactory> INSTANCE = new AtomicReference<>();

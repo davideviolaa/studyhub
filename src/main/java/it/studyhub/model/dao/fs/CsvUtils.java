@@ -9,9 +9,6 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Utility per la lettura e scrittura sicura di file CSV UTF-8 con separatore punto e virgola.
- */
 public final class CsvUtils {
 
     private static final char DELIMITER = ';';

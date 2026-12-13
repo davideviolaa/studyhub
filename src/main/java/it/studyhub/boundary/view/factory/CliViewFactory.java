@@ -17,9 +17,6 @@ import java.io.StringWriter;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 
-/**
- * Concrete Factory della modalita' CLI (interfaccia testuale da terminale).
- */
 public class CliViewFactory extends ViewFactory {
 
     private static final AtomicReference<CliIo> SHARED_IO = new AtomicReference<>();

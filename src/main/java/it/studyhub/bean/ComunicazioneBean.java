@@ -2,9 +2,6 @@ package it.studyhub.bean;
 
 import it.studyhub.exception.ValidazioneException;
 
-/**
- * Bean di input per il caso d'uso Invia Comunicazioni Globali.
- */
 public record ComunicazioneBean(
         String codiceAula,
         String oggetto,

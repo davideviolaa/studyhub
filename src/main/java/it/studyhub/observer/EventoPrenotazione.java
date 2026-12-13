@@ -3,10 +3,6 @@ package it.studyhub.observer;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
-/**
- * Payload immutabile degli eventi di prenotazione scambiato tra Subject e Observer
- * nel modello Pull thread-safe (Design Pattern GoF Observer).
- */
 public record EventoPrenotazione(
         String codicePrenotazione,
         String codiceAula,

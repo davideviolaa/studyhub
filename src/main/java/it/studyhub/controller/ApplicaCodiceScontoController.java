@@ -15,10 +15,6 @@ import it.studyhub.session.Sessione;
 import java.time.LocalDate;
 import java.time.ZoneId;
 
-/**
- * Controller applicativo stateless per il caso d'uso Applica Codice Sconto
- * (VOPC 05, estensione di Prenota Postazione).
- */
 public class ApplicaCodiceScontoController {
 
     public PrenotazioneBean validaEApplicaCodice(String sessionId, String codiceInserito)

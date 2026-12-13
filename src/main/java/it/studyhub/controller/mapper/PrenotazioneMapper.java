@@ -9,9 +9,6 @@ import it.studyhub.model.domain.ServizioExtra;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Converte l'Entity Prenotazione nei relativi Bean di scambio verso la View.
- */
 public final class PrenotazioneMapper {
 
     private static final String MSG_PRENOTAZIONE_NULL = "La prenotazione da mappare non puo' essere null";

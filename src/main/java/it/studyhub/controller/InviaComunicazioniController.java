@@ -21,9 +21,6 @@ import java.time.ZoneId;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Controller applicativo stateless per il caso d'uso Invia Comunicazioni Globali (VOPC 09).
- */
 public class InviaComunicazioniController {
 
     private final APIEmailBoundary emailBoundary;

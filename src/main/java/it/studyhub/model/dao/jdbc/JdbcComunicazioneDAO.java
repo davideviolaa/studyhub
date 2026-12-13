@@ -20,9 +20,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Implementazione JDBC di ComunicazioneDAO.
- */
 public class JdbcComunicazioneDAO implements ComunicazioneDAO {
 
     private static final String SELECT_COLS =

@@ -4,10 +4,6 @@ import it.studyhub.model.domain.CodiceSconto;
 
 import java.util.Objects;
 
-/**
- * ConcreteDecorator che applica un codice sconto (percentuale o importo fisso)
- * al subtotale corrente garantendo un importo finale non negativo.
- */
 public class CodiceScontoDecorator extends PrenotazioneDecorator {
 
     private final CodiceSconto codiceSconto;

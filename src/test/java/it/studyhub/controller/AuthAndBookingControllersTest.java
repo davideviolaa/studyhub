@@ -38,9 +38,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Test di integrazione sui Controller applicativi di autenticazione, registrazione
- * e flusso completo Prenota Postazione (VOPC 01-05) con Decorator e Observer.
- *
  * @author Davide Viola
  */
 class AuthAndBookingControllersTest {

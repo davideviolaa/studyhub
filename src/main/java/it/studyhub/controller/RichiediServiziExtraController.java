@@ -17,10 +17,6 @@ import it.studyhub.session.Sessione;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Controller applicativo stateless per il caso d'uso Richiedi Servizi Extra
- * (VOPC 04, estensione di Prenota Postazione).
- */
 public class RichiediServiziExtraController {
 
     public List<ServizioExtraBean> recuperaServiziDisponibili(String sessionId, String codiceAula)

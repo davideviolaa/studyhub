@@ -8,9 +8,6 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/**
- * Implementazione In-Memory (Demo) di RecensioneDAO.
- */
 public class DemoRecensioneDAO implements RecensioneDAO {
 
     private final List<Recensione> store = new CopyOnWriteArrayList<>();

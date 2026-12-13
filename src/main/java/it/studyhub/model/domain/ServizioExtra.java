@@ -5,9 +5,6 @@ import it.studyhub.model.domain.enumerations.TipoTariffaServizio;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Entity di dominio che rappresenta una dotazione o servizio extra prenotabile in un'aula studio.
- */
 public class ServizioExtra {
 
     private final String codiceServizio;

@@ -11,9 +11,6 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
-/**
- * Implementazione In-Memory (Demo) di AulaStudioDAO.
- */
 public class DemoAulaStudioDAO implements AulaStudioDAO {
 
     private final ConcurrentMap<String, AulaStudio> store = new ConcurrentHashMap<>();

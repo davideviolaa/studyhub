@@ -17,9 +17,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Implementazione FileSystem (CSV) di ComunicazioneDAO.
- */
 public class FsComunicazioneDAO implements ComunicazioneDAO {
 
     private static final String FILE_NAME = "comunicazioni.csv";

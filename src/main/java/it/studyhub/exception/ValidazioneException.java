@@ -1,10 +1,10 @@
 package it.studyhub.exception;
 
-/**
- * Segnala dati di ingresso non conformi alle regole sintattiche o semantiche di validazione.
- */
+import java.io.Serial;
+
 public class ValidazioneException extends StudyHubException {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     public ValidazioneException(String message) {

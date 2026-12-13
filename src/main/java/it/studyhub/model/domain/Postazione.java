@@ -5,9 +5,6 @@ import it.studyhub.model.domain.enumerations.StatoPostazione;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Entity di dominio che rappresenta una singola postazione individuale in un'aula studio.
- */
 public class Postazione {
 
     private final String codicePostazione;

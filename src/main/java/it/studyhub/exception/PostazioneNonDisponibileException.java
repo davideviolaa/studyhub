@@ -1,10 +1,10 @@
 package it.studyhub.exception;
 
-/**
- * Segnala l'indisponibilita' di postazioni libere per aula, data e fascia oraria selezionate.
- */
+import java.io.Serial;
+
 public class PostazioneNonDisponibileException extends StudyHubException {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     public PostazioneNonDisponibileException(String message) {

@@ -7,9 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 /**
- * Test di unita' sulla gerarchia di eccezioni checked (dominio) e unchecked (infrastruttura)
- * e sulla corretta propagazione del messaggio e della causa (exception chaining).
- *
  * @author Davide Viola
  */
 class ExceptionsTest {

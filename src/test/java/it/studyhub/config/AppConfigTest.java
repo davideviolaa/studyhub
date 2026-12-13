@@ -10,8 +10,6 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
- * Test di unita' per il caricamento e la gestione della configurazione applicativa.
- *
  * @author Davide Viola
  */
 class AppConfigTest {

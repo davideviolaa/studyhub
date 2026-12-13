@@ -4,9 +4,6 @@ import it.studyhub.model.domain.ServizioExtra;
 
 import java.util.Objects;
 
-/**
- * ConcreteDecorator che aggiunge un servizio extra a tariffa fissa (una tantum per sessione).
- */
 public class ServizioExtraFissoDecorator extends PrenotazioneDecorator {
 
     private final ServizioExtra servizio;

@@ -12,9 +12,6 @@ import it.studyhub.model.domain.ServizioExtra;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Converte le Entity relative alle aule studio nei rispettivi Bean (separazione BCE).
- */
 public final class AulaStudioMapper {
 
     private AulaStudioMapper() {

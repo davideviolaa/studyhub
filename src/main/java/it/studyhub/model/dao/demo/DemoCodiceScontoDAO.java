@@ -8,9 +8,6 @@ import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
-/**
- * Implementazione In-Memory (Demo) di CodiceScontoDAO.
- */
 public class DemoCodiceScontoDAO implements CodiceScontoDAO {
 
     private final ConcurrentMap<String, CodiceSconto> store = new ConcurrentHashMap<>();

@@ -19,9 +19,6 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 
-/**
- * Implementazione FileSystem (CSV) di AulaStudioDAO e dei relativi aggregati.
- */
 public class FsAulaStudioDAO implements AulaStudioDAO {
 
     private static final String HEADER_AULE =

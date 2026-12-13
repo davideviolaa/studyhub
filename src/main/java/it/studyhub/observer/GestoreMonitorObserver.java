@@ -7,11 +7,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 
-/**
- * ConcreteObserver (DP5) che realizza la notifica attiva multi-attore verso la
- * dashboard del Gestore (UC Monitora Prenotazioni) senza accoppiare i Controller
- * Studente alle Boundary del Gestore.
- */
+// Observer che registra gli eventi di prenotazione per il monitoraggio del Gestore
 public class GestoreMonitorObserver implements Observer {
 
     private final PrenotazioneEventManager subject;

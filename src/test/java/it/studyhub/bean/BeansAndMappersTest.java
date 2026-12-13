@@ -30,8 +30,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Test di unita' sui 15 Bean di frontiera BCE e sui 4 Mapper Entity-to-Bean.
- *
  * @author Davide Viola
  */
 class BeansAndMappersTest {

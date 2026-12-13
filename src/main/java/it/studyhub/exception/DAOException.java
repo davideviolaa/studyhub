@@ -1,10 +1,10 @@
 package it.studyhub.exception;
 
-/**
- * Eccezione unchecked del layer di persistenza (incapsula errori JDBC/FileSystem).
- */
+import java.io.Serial;
+
 public class DAOException extends RuntimeException {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     public DAOException(String message) {

@@ -27,8 +27,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Test di integrazione end-to-end sull'intera interfaccia CLI (Studente e Gestore).
- *
  * @author Davide Viola
  */
 class CliViewsTest {

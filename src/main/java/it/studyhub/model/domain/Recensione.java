@@ -3,9 +3,6 @@ package it.studyhub.model.domain;
 import java.time.LocalDate;
 import java.util.Objects;
 
-/**
- * Entity di dominio che rappresenta la recensione di uno Studente su un'aula studio fruita.
- */
 public class Recensione {
 
     public static final int PUNTEGGIO_MIN = 1;

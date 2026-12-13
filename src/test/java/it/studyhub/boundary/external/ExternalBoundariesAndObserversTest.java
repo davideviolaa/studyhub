@@ -22,8 +22,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Test di unita' per le Boundary esterne simulate (Pagamento/Email) e i ConcreteObserver (DP5).
- *
  * @author Davide Viola
  */
 class ExternalBoundariesAndObserversTest {

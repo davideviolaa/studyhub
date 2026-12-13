@@ -2,9 +2,6 @@ package it.studyhub.bean;
 
 import it.studyhub.exception.ValidazioneException;
 
-/**
- * Bean di input per il caso d'uso Registrati (nuovo account Studente).
- */
 public record RegistrazioneBean(
         String nome,
         String cognome,

@@ -1,8 +1,5 @@
 package it.studyhub.model.domain;
 
-/**
- * Entity di dominio che rappresenta uno Studente registrato su StudyHub.
- */
 public class Studente extends Utente {
 
     public static final String RUOLO = "STUDENTE";

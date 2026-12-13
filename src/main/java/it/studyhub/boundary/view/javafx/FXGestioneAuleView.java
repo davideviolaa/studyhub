@@ -29,10 +29,6 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Implementazione JavaFX (FXML) di {@link GestioneAuleView} per tutte le
- * funzionalita' dell'area Gestore: Aule, Monitoraggio, Check-In e Comunicazioni (VOPC 08-11).
- */
 public class FXGestioneAuleView extends AbstractFxView implements GestioneAuleView {
 
     private static final String FXML_PATH = "/fxml/gestione_aule.fxml";

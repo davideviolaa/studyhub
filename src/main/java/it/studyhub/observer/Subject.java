@@ -4,10 +4,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/**
- * Classe astratta Subject del Design Pattern GoF Observer, implementata in modo
- * thread-safe tramite {@link CopyOnWriteArrayList}.
- */
 public abstract class Subject {
 
     private final List<Observer> observers = new CopyOnWriteArrayList<>();

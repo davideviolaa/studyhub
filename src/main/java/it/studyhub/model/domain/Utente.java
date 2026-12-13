@@ -3,9 +3,6 @@ package it.studyhub.model.domain;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Superclasse astratta di dominio per gli utenti registrati sulla piattaforma StudyHub.
- */
 public abstract class Utente {
 
     private String nome;

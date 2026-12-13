@@ -21,10 +21,6 @@ import javafx.stage.Stage;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Implementazione JavaFX (FXML) di {@link GestionePrenotazioniView} per
- * consultazione, cancellazione, recensioni e comunicazioni Studente (VOPC 06-07).
- */
 public class FXGestionePrenotazioniView extends AbstractFxView implements GestionePrenotazioniView {
 
     private static final String FXML_PATH = "/fxml/gestione_prenotazioni.fxml";

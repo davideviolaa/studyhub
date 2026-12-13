@@ -14,9 +14,6 @@ import it.studyhub.model.dao.demo.DemoPrenotazioneDAO;
 import it.studyhub.model.dao.demo.DemoRecensioneDAO;
 import it.studyhub.model.dao.demo.DemoUtenteDAO;
 
-/**
- * Concrete Factory della modalita' DEMO (persistenza in memoria pre-popolata).
- */
 public class DemoDAOFactory extends DAOFactory {
 
     private final UtenteDAO utenteDAO;

@@ -19,9 +19,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Implementazione JDBC di AulaStudioDAO e dei relativi aggregati relazionali.
- */
 public class JdbcAulaStudioDAO implements AulaStudioDAO {
 
     private static final String SELECT_AULA_COLS =

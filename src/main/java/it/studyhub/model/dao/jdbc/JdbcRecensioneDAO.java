@@ -16,9 +16,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Implementazione JDBC di RecensioneDAO.
- */
 public class JdbcRecensioneDAO implements RecensioneDAO {
 
     private static final String SQL_INSERT =

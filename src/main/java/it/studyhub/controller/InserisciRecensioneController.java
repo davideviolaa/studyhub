@@ -15,9 +15,6 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
 
-/**
- * Controller applicativo stateless per il caso d'uso Inserisci Recensione (VOPC 07).
- */
 public class InserisciRecensioneController {
 
     public void pubblicaRecensione(String sessionId, RecensioneBean bean)

@@ -15,9 +15,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Implementazione JDBC di UtenteDAO.
- */
 public class JdbcUtenteDAO implements UtenteDAO {
 
     private static final String SQL_FIND_BY_EMAIL =

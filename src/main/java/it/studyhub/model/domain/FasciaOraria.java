@@ -5,9 +5,6 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 
-/**
- * Entity di dominio che rappresenta una fascia oraria prenotabile di un'aula studio.
- */
 public class FasciaOraria {
 
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");

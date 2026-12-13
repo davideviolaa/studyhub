@@ -10,9 +10,6 @@ import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
-/**
- * Implementazione In-Memory (Demo) di PrenotazioneDAO.
- */
 public class DemoPrenotazioneDAO implements PrenotazioneDAO {
 
     private final ConcurrentMap<String, Prenotazione> store = new ConcurrentHashMap<>();

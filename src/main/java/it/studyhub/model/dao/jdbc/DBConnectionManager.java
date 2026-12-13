@@ -8,10 +8,6 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Objects;
 
-/**
- * Singleton responsabile della gestione centralizzata della connessione JDBC
- * verso il database relazionale configurato in {@link AppConfig}.
- */
 public final class DBConnectionManager {
 
     private Connection connection;

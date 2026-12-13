@@ -31,10 +31,6 @@ import java.time.ZoneId;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Controller applicativo stateless per il caso d'uso principale Prenota Postazione
- * (VOPC 03, Sequence Diagram e State Diagram), integrato con DAOFactory, Decorator e Observer.
- */
 public class PrenotaPostazioneController {
 
     private final APIPagamentoBoundary pagamentoBoundary;

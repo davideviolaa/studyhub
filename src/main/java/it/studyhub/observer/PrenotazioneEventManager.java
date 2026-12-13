@@ -3,11 +3,6 @@ package it.studyhub.observer;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 
-/**
- * ConcreteSubject Singleton del Design Pattern GoF Observer (modello Pull thread-safe).
- * Consente la notifica attiva disaccoppiata verso la dashboard del Gestore e il
- * servizio Email senza accoppiare i Controller alle Boundary di altri attori.
- */
 public final class PrenotazioneEventManager extends Subject {
 
     private final AtomicReference<EventoPrenotazione> ultimoEvento = new AtomicReference<>();

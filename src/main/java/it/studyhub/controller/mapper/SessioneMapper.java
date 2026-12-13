@@ -5,9 +5,6 @@ import it.studyhub.session.Sessione;
 
 import java.util.Objects;
 
-/**
- * Converte una Sessione applicativa in SessioneBean, mantenendo il disaccoppiamento BCE.
- */
 public final class SessioneMapper {
 
     private SessioneMapper() {

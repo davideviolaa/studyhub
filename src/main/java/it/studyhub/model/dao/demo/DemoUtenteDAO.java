@@ -10,9 +10,6 @@ import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
-/**
- * Implementazione In-Memory (Demo) di UtenteDAO.
- */
 public class DemoUtenteDAO implements UtenteDAO {
 
     private final ConcurrentMap<String, Utente> store = new ConcurrentHashMap<>();

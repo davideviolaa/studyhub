@@ -11,9 +11,6 @@ import it.studyhub.model.domain.Utente;
 import it.studyhub.session.SessionManager;
 import it.studyhub.session.Sessione;
 
-/**
- * Controller applicativo stateless per il caso d'uso Login e Logout (VOPC 02).
- */
 public class LoginController {
 
     public SessioneBean autenticaUtente(CredenzialiBean bean)

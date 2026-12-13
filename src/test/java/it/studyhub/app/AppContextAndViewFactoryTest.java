@@ -32,8 +32,6 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 /**
- * Test di unita' per AppContext, argomenti CLI di Main e Abstract Factory ViewFactory (DP2).
- *
  * @author Davide Viola
  */
 class AppContextAndViewFactoryTest {

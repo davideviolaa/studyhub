@@ -12,10 +12,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-/**
- * Entity aggregata di dominio che rappresenta un'aula studio, le sue postazioni,
- * fasce orarie, servizi extra, prenotazioni e recensioni.
- */
 public class AulaStudio {
 
     private static final String MSG_POSTAZIONE_NULL = "La postazione non puo' essere null";

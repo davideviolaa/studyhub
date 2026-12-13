@@ -7,10 +7,6 @@ import it.studyhub.config.UiMode;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
-/**
- * Classe di avvio del toolkit JavaFX. Imposta lo Stage primario sulla
- * {@link JavaFXViewFactory} e apre la vista iniziale tramite {@link ViewFactory}.
- */
 public class StudyHubFxApp extends Application {
 
     @Override

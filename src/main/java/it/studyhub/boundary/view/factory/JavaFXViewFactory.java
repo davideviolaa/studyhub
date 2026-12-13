@@ -12,9 +12,6 @@ import javafx.stage.Stage;
 
 import java.util.concurrent.atomic.AtomicReference;
 
-/**
- * Concrete Factory della modalita' JAVAFX (schermate grafiche FXML).
- */
 public class JavaFXViewFactory extends ViewFactory {
 
     private static final AtomicReference<Stage> PRIMARY_STAGE = new AtomicReference<>();

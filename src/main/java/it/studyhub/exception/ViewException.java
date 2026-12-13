@@ -1,10 +1,10 @@
 package it.studyhub.exception;
 
-/**
- * Eccezione unchecked relativa a errori di caricamento o gestione del layer View.
- */
+import java.io.Serial;
+
 public class ViewException extends RuntimeException {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     public ViewException(String message) {

@@ -15,10 +15,6 @@ import it.studyhub.exception.StudyHubException;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Implementazione CLI di {@link LoginView} che gestisce accesso, registrazione
- * e navigazione verso l'area Studente o Gestore (VOPC 01 e VOPC 02).
- */
 public class CliLoginView implements LoginView {
 
     private static final String RUOLO_GESTORE = "GESTORE";

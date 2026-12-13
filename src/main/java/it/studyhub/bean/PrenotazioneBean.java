@@ -8,9 +8,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Bean dati per il flusso di prenotazione di una postazione (bozza e conferma).
- */
 public class PrenotazioneBean {
 
     private String idBozza;

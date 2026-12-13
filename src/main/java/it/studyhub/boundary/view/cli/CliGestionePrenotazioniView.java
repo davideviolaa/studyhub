@@ -13,10 +13,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Implementazione CLI di {@link GestionePrenotazioniView} per consultazione,
- * dettaglio codice, cancellazione e recensioni lato Studente (VOPC 06 e VOPC 07).
- */
 public class CliGestionePrenotazioniView implements GestionePrenotazioniView {
 
     private final CliIo io;

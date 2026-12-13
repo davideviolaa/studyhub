@@ -6,9 +6,6 @@ import it.studyhub.model.dao.UtenteDAO;
 import it.studyhub.model.dao.factory.DAOFactory;
 import it.studyhub.model.domain.Studente;
 
-/**
- * Controller applicativo stateless per il caso d'uso Registrati (VOPC 01).
- */
 public class RegistrazioneController {
 
     public void registraNuovoStudente(RegistrazioneBean bean) throws ValidazioneException {

@@ -32,10 +32,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Implementazione JavaFX (FXML) di {@link PrenotazioneView} per il flusso
- * completo Prenota Postazione, Servizi Extra e Codice Sconto (VOPC 03-05).
- */
 public class FXPrenotazioneView extends AbstractFxView implements PrenotazioneView {
 
     public static final String METODO_CARTA = "Carta di Credito / Debito";

@@ -8,9 +8,6 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/**
- * Implementazione In-Memory (Demo) di ComunicazioneDAO.
- */
 public class DemoComunicazioneDAO implements ComunicazioneDAO {
 
     private final List<Comunicazione> store = new CopyOnWriteArrayList<>();

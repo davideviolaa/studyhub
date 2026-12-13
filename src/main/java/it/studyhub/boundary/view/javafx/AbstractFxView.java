@@ -12,10 +12,6 @@ import javafx.stage.Stage;
 
 import java.util.List;
 
-/**
- * Superclasse astratta comune alle viste JavaFX: centralizza la gestione dello Stage,
- * della sessione attiva, del logout e degli helper per aggiornare i controlli UI.
- */
 public abstract class AbstractFxView implements StudyHubView {
 
     protected static final String STYLE_OK = "status-ok";

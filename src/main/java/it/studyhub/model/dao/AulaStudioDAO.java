@@ -4,10 +4,6 @@ import it.studyhub.model.domain.AulaStudio;
 
 import java.util.List;
 
-/**
- * Interfaccia DAO per la persistenza delle aule studio e dei relativi aggregati
- * (postazioni, fasce orarie e servizi extra).
- */
 public interface AulaStudioDAO {
 
     List<AulaStudio> findAllAttive();

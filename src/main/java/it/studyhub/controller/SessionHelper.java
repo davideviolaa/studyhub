@@ -14,10 +14,6 @@ import it.studyhub.session.Sessione;
 
 import java.util.List;
 
-/**
- * Helper package-private per i Controller applicativi: centralizza validazione
- * della sessione, controllo ruolo (RBAC) e sincronizzazione delle occupazioni.
- */
 final class SessionHelper {
 
     private SessionHelper() {

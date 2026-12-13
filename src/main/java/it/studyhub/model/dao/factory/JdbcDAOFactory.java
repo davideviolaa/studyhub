@@ -14,9 +14,6 @@ import it.studyhub.model.dao.jdbc.JdbcPrenotazioneDAO;
 import it.studyhub.model.dao.jdbc.JdbcRecensioneDAO;
 import it.studyhub.model.dao.jdbc.JdbcUtenteDAO;
 
-/**
- * Concrete Factory della modalita' JDBC (persistenza su database relazionale).
- */
 public class JdbcDAOFactory extends DAOFactory {
 
     private final DBConnectionManager connectionManager;

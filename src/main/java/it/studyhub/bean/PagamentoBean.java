@@ -2,9 +2,6 @@ package it.studyhub.bean;
 
 import it.studyhub.exception.ValidazioneException;
 
-/**
- * Bean dati per l'elaborazione di un pagamento o di uno storno verso API Pagamento.
- */
 public record PagamentoBean(
         String riferimentoPrenotazione,
         double importo,

@@ -35,9 +35,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Test di integrazione sui Controller di gestione prenotazioni, recensioni
- * e sui 4 Controller dedicati al Gestore (VOPC 06-11).
- *
  * @author Davide Viola
  */
 class StudentAndManagerControllersTest {

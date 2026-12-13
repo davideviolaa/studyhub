@@ -8,11 +8,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Properties;
 
-/**
- * Carica e fornisce la configurazione applicativa da {@code config.properties},
- * con fallback su {@code config.properties.example} e valori di default sicuri
- * (modalita' DEMO) per garantire l'esecuzione anche in ambienti CI senza file locale.
- */
+// Carica config.properties con fallback su config.properties.example e default DEMO
 public final class AppConfig {
 
     private static final String CONFIG_FILE = "config.properties";

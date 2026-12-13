@@ -10,10 +10,7 @@ import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/**
- * Implementazione simulata di {@link APIPagamentoBoundary} per l'esecuzione locale,
- * i test e la dimostrazione dei flussi di pagamento, rifiuto (est. 10a) e storno.
- */
+// Gateway di pagamento simulato per pagamenti, rifiuti e storni in locale
 public class SimulatedPagamentoBoundary implements APIPagamentoBoundary {
 
     private static final String PREFISSO_TOKEN_FALLITO = "FAIL";

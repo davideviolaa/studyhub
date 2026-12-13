@@ -23,10 +23,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Controller applicativo stateless per il caso d'uso Gestisci Prenotazioni (VOPC 06):
- * consultazione prenotazioni attive/storico, dettaglio codice e cancellazione con storno.
- */
 public class GestisciPrenotazioniController {
 
     private final APIPagamentoBoundary pagamentoBoundary;

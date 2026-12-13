@@ -1,9 +1,5 @@
 package it.studyhub.bean;
 
-/**
- * Validatore sintattico lineare per indirizzi email nei Bean di input BCE,
- * privo di backtracking o ricorsioni regex.
- */
 final class EmailValidator {
 
     private EmailValidator() {

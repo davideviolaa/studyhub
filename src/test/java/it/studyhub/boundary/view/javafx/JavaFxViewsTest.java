@@ -34,9 +34,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Test di integrazione headless-safe sulle 4 viste JavaFX (FXML Controller / Passive View),
- * verificando tutti i flussi Studente e Gestore e i callback dell'interfaccia DP2.
- *
  * @author Davide Viola
  */
 class JavaFxViewsTest {

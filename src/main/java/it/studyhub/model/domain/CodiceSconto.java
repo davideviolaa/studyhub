@@ -6,9 +6,6 @@ import java.time.LocalDate;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Entity di dominio che rappresenta un codice promozionale o una convenzione.
- */
 public class CodiceSconto {
 
     private static final double MAX_PERCENTUALE = 100.0;

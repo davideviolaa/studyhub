@@ -5,9 +5,6 @@ import it.studyhub.model.domain.enumerations.StatoPrenotazione;
 
 import java.util.List;
 
-/**
- * Interfaccia DAO per la persistenza delle prenotazioni.
- */
 public interface PrenotazioneDAO {
 
     Prenotazione findByCodice(String codiceUnivoco);

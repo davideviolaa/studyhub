@@ -17,10 +17,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 
-/**
- * Popola i DAO in-memory della modalita' DEMO con dati iniziali realistici
- * coerenti con i casi d'uso e i prototipi UI di StudyHub.
- */
+// Dati iniziali di esempio per DEMO e primo avvio FileSystem
 public final class DemoDataSeeder {
 
     private static final String ZONA_SILENZIOSA = "Zona Silenziosa";

@@ -21,9 +21,6 @@ import it.studyhub.model.domain.enumerations.TipoTariffaServizio;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Controller applicativo stateless per il caso d'uso Gestisci Aule Studio (VOPC 08).
- */
 public class GestisciAuleController {
 
     public List<AulaStudioBean> recuperaAuleGestite(String sessionId)

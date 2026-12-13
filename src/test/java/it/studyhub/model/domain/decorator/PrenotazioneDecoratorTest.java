@@ -21,9 +21,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Test di unita' per il Design Pattern GoF Decorator applicato al calcolo
- * dinamico dell'importo di una prenotazione (servizi fissi, orari e sconti).
- *
  * @author Davide Viola
  */
 class PrenotazioneDecoratorTest {

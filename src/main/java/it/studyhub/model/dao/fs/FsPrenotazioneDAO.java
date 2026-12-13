@@ -25,10 +25,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Implementazione FileSystem (CSV) di PrenotazioneDAO con ricostruzione completa
- * dei riferimenti ad Entity di dominio (Studente, AulaStudio, Postazione, Servizi, Sconto).
- */
 public class FsPrenotazioneDAO implements PrenotazioneDAO {
 
     private static final String FILE_NAME = "prenotazioni.csv";

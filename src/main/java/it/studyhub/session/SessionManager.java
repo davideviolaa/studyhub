@@ -9,11 +9,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
-/**
- * Singleton thread-safe responsabile del ciclo di vita delle sessioni multi-utente
- * (De Angelis, Lez. 41-42 Slide 41). Mantiene una mappa di sessioni attive indicizzate
- * per {@code sessionId} consentendo ai Controller applicativi di rimanere stateless.
- */
+// Gestisce le sessioni attive indicizzate per sessionId
 public final class SessionManager {
 
     private final ConcurrentMap<String, Sessione> sessioniAttive;

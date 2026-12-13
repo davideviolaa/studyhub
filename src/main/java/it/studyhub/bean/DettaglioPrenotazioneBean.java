@@ -2,10 +2,6 @@ package it.studyhub.bean;
 
 import java.time.LocalDate;
 
-/**
- * Bean di sola lettura per gli elenchi cronologici delle prenotazioni
- * (usato da Gestisci Prenotazioni e Monitora Prenotazioni).
- */
 public class DettaglioPrenotazioneBean {
 
     private String codiceUnivoco;

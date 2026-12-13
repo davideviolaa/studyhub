@@ -23,10 +23,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Implementazione CLI di {@link GestioneAuleView} per tutte le operazioni
- * dell'area Gestore: Aule Studio, Monitoraggio, Check-In e Comunicazioni (VOPC 08-11).
- */
 public class CliGestioneAuleView implements GestioneAuleView {
 
     private static final String PROMPT_CODICE_AULA = "Codice aula: ";

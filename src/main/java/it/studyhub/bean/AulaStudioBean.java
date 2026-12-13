@@ -4,9 +4,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Bean dati per un'aula studio scambiato tra Boundary e Controller (BCE).
- */
 public class AulaStudioBean {
 
     private String codiceAula;

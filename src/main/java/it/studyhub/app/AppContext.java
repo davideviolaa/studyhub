@@ -20,11 +20,7 @@ import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-/**
- * Contesto applicativo centralizzato che inizializza in modo coerente
- * {@link DAOFactory}, {@link ViewFactory}, servizi esterni simulati e
- * ConcreteObserver (DP5) condivisi tra le viste.
- */
+// Gestisce l'inizializzazione condivisa di factory, servizi esterni e observer
 public final class AppContext {
 
     private final SimulatedPagamentoBoundary pagamentoBoundary;
@@ -69,11 +65,7 @@ public final class AppContext {
         initialize(config.getPersistenceMode(), config.getUiMode());
     }
 
-    /**
-     * In modalita' FILESYSTEM popola l'archivio CSV con i dati iniziali una sola volta
-     * qualora la directory dati risulti ancora vuota, garantendo la disponibilita'
-     * degli account Gestore, delle aule e dei codici sconto fin dal primo avvio.
-     */
+    // Popola i CSV iniziali al primo avvio in modalita' FileSystem se la cartella e' vuota
     public void seedFileSystemIfEmpty() {
         if (AppConfig.getInstance().getPersistenceMode() != PersistenceMode.FILESYSTEM) {
             return;

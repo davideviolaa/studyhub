@@ -5,9 +5,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Entity di dominio che rappresenta un Gestore di una o piu' aule studio.
- */
 public class Gestore extends Utente {
 
     public static final String RUOLO = "GESTORE";

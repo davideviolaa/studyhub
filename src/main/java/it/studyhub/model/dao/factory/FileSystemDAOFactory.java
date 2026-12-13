@@ -17,9 +17,6 @@ import it.studyhub.model.dao.fs.FsUtenteDAO;
 import java.nio.file.Path;
 import java.util.Objects;
 
-/**
- * Concrete Factory della modalita' FILESYSTEM (persistenza su file CSV).
- */
 public class FileSystemDAOFactory extends DAOFactory {
 
     private final Path dataDir;

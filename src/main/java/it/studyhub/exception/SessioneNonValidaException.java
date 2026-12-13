@@ -1,10 +1,10 @@
 package it.studyhub.exception;
 
-/**
- * Segnala una sessione inesistente, scaduta o priva dei privilegi richiesti.
- */
+import java.io.Serial;
+
 public class SessioneNonValidaException extends StudyHubException {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     public SessioneNonValidaException(String message) {

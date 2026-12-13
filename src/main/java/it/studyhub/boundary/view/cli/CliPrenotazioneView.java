@@ -21,10 +21,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Implementazione CLI di {@link PrenotazioneView} per il flusso completo
- * Prenota Postazione + Servizi Extra + Codice Sconto (VOPC 03, 04, 05).
- */
 public class CliPrenotazioneView implements PrenotazioneView {
 
     private static final String FORMATO_EURO = "%.2f";

@@ -12,10 +12,6 @@ import it.studyhub.model.dao.UtenteDAO;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 
-/**
- * Abstract Factory + Singleton per l'accesso disaccoppiato alla persistenza
- * (modalita' DEMO, FILESYSTEM e JDBC).
- */
 public abstract class DAOFactory {
 
     private static final AtomicReference<DAOFactory> INSTANCE = new AtomicReference<>();

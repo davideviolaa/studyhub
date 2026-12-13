@@ -19,11 +19,7 @@ import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
-/**
- * Punto di ingresso principale dell'applicazione StudyHub.
- * Supporta la configurazione da {@code config.properties} e l'override tramite
- * argomenti da riga di comando ({@code --mode=DEMO|FILESYSTEM|JDBC}, {@code --ui=JAVAFX|CLI}).
- */
+// Entry point: legge config.properties e supporta --mode=DEMO|FILESYSTEM|JDBC e --ui=JAVAFX|CLI
 public final class Main {
 
     private static final String PREFIX_MODE = "--mode=";

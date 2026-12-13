@@ -5,9 +5,6 @@ import it.studyhub.model.domain.CodiceSconto;
 
 import java.util.Objects;
 
-/**
- * Converte l'Entity CodiceSconto nel relativo Bean di esito.
- */
 public final class CodiceScontoMapper {
 
     private CodiceScontoMapper() {

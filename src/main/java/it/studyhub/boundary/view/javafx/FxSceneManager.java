@@ -10,10 +10,6 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.Objects;
 
-/**
- * Utility centralizzata per il caricamento delle schermate FXML JavaFX
- * con applicazione del foglio di stile condiviso {@code studyhub.css}.
- */
 public final class FxSceneManager {
 
     private static final String CSS_PATH = "/css/studyhub.css";

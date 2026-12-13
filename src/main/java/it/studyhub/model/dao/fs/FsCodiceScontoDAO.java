@@ -12,9 +12,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Implementazione FileSystem (CSV) di CodiceScontoDAO.
- */
 public class FsCodiceScontoDAO implements CodiceScontoDAO {
 
     private static final String FILE_NAME = "codici_sconto.csv";
