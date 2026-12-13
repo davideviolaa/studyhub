@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="it.studyhub.boundary.view.javafx.FXGestionePrenotazioniView"
+            prefWidth="1040" prefHeight="700">
+    <top>
+        <HBox styleClass="navbar">
+            <Label text="StudyHub" styleClass="brand-title"/>
+            <Button text="Aule Studio" styleClass="secondary-button" onAction="#onTornaAdAule"/>
+            <Button text="Le mie Prenotazioni" styleClass="primary-button"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userLabel" styleClass="user-pill"/>
+            <Button text="Esci" styleClass="secondary-button" onAction="#onLogoutClick"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="16">
+            <padding>
+                <Insets top="20" right="24" bottom="20" left="24"/>
+            </padding>
+            <HBox spacing="18" VBox.vgrow="ALWAYS">
+                <VBox spacing="10" styleClass="card" HBox.hgrow="ALWAYS">
+                    <Label text="Prenotazioni Attive" styleClass="section-title"/>
+                    <ListView fx:id="attiveListView" prefHeight="210"/>
+                    <HBox spacing="10">
+                        <Button text="Dettaglio e Codice" styleClass="secondary-button" onAction="#onDettaglioClick"/>
+                        <Button text="Cancella Prenotazione" styleClass="danger-button" onAction="#onCancellaClick"/>
+                    </HBox>
+                    <Label fx:id="dettaglioLabel" wrapText="true"/>
+                </VBox>
+
+                <VBox spacing="10" styleClass="card" HBox.hgrow="ALWAYS">
+                    <Label text="Storico e Recensioni" styleClass="section-title"/>
+                    <ListView fx:id="storicoListView" prefHeight="160"/>
+                    <HBox spacing="8">
+                        <ComboBox fx:id="votoCombo" prefWidth="90" promptText="Voto"/>
+                        <TextField fx:id="commentoField" promptText="Scrivi una recensione sulla sessione completata"
+                                   HBox.hgrow="ALWAYS"/>
+                        <Button text="Pubblica" styleClass="primary-button" onAction="#onPubblicaRecensioneClick"/>
+                    </HBox>
+                    <Label text="Comunicazioni dai Gestori" styleClass="section-title"/>
+                    <ListView fx:id="comunicazioniListView" prefHeight="120"/>
+                </VBox>
+            </HBox>
+            <Label fx:id="statusLabel" wrapText="true"/>
+        </VBox>
+    </center>
+</BorderPane>

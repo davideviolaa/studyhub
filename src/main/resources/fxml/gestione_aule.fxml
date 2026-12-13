@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="it.studyhub.boundary.view.javafx.FXGestioneAuleView"
+            prefWidth="1060" prefHeight="720">
+    <top>
+        <HBox styleClass="navbar">
+            <Label text="StudyHub · Area Gestore" styleClass="brand-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Aggiorna" styleClass="secondary-button" onAction="#onRefreshClick"/>
+            <Label fx:id="userLabel" styleClass="user-pill"/>
+            <Button text="Esci" styleClass="secondary-button" onAction="#onLogoutClick"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="16" right="24" bottom="16" left="24"/>
+            </padding>
+            <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                <Tab text="Gestione Aule">
+                    <HBox spacing="16">
+                        <padding><Insets top="14" right="4" bottom="4" left="4"/></padding>
+                        <VBox spacing="10" styleClass="card" HBox.hgrow="ALWAYS">
+                            <Label text="Aule Studio Gestite" styleClass="section-title"/>
+                            <ListView fx:id="auleListView" prefHeight="240"/>
+                            <Button text="Disattiva Aula Selezionata" styleClass="danger-button"
+                                    onAction="#onDisattivaAulaClick"/>
+                        </VBox>
+                        <VBox spacing="10" styleClass="card" prefWidth="440">
+                            <Label text="Crea Nuova Aula" styleClass="section-title"/>
+                            <HBox spacing="8">
+                                <TextField fx:id="codiceAulaField" promptText="Codice (es. AULA-EUR)"/>
+                                <TextField fx:id="nomeAulaField" promptText="Nome aula" HBox.hgrow="ALWAYS"/>
+                            </HBox>
+                            <TextField fx:id="indirizzoAulaField" promptText="Indirizzo"/>
+                            <HBox spacing="8">
+                                <TextField fx:id="capienzaField" promptText="Capienza"/>
+                                <TextField fx:id="tariffaField" promptText="Tariffa EUR/h"/>
+                                <Button text="Crea Aula" styleClass="primary-button" onAction="#onCreaAulaClick"/>
+                            </HBox>
+                            <Label text="Configura Postazione / Fascia / Extra su Aula Selezionata" styleClass="section-title"/>
+                            <HBox spacing="8">
+                                <TextField fx:id="postazioneCodiceField" promptText="Cod. Posto"/>
+                                <TextField fx:id="postazioneZonaField" promptText="Zona" HBox.hgrow="ALWAYS"/>
+                                <Button text="+ Posto" styleClass="secondary-button" onAction="#onAggiungiPostazioneClick"/>
+                            </HBox>
+                            <HBox spacing="8">
+                                <TextField fx:id="fasciaInizioField" promptText="Inizio HH:mm"/>
+                                <TextField fx:id="fasciaFineField" promptText="Fine HH:mm"/>
+                                <Button text="+ Fascia" styleClass="secondary-button" onAction="#onAggiungiFasciaClick"/>
+                            </HBox>
+                            <HBox spacing="8">
+                                <TextField fx:id="extraCodiceField" promptText="Cod. Extra" prefWidth="90"/>
+                                <TextField fx:id="extraNomeField" promptText="Nome" HBox.hgrow="ALWAYS"/>
+                                <TextField fx:id="extraCostoField" promptText="EUR" prefWidth="65"/>
+                                <ComboBox fx:id="extraTipoCombo" prefWidth="95"/>
+                                <Button text="+ Extra" styleClass="secondary-button" onAction="#onAggiungiExtraClick"/>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </Tab>
+
+                <Tab text="Monitora Prenotazioni">
+                    <VBox spacing="12" styleClass="card">
+                        <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+                        <HBox spacing="10">
+                            <ComboBox fx:id="aulaMonitorCombo" prefWidth="240" promptText="Seleziona aula"/>
+                            <Button text="Carica Elenco Cronologico" styleClass="primary-button"
+                                    onAction="#onCaricaMonitoraggioClick"/>
+                        </HBox>
+                        <ListView fx:id="prenotazioniMonitorListView" prefHeight="240"/>
+                        <Label text="Notifiche Eventi in Tempo Reale (Observer)" styleClass="section-title"/>
+                        <ListView fx:id="observerFeedListView" prefHeight="150"/>
+                    </VBox>
+                </Tab>
+
+                <Tab text="Valida Check-In">
+                    <VBox spacing="12" styleClass="card" maxWidth="540">
+                        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                        <Label text="Validazione Accesso Studente" styleClass="section-title"/>
+                        <HBox spacing="10">
+                            <TextField fx:id="checkInCodiceField" promptText="Codice univoco (es. SH-XXXXXXXX)"
+                                       HBox.hgrow="ALWAYS"/>
+                            <Button text="Valida Ingresso" styleClass="primary-button"
+                                    onAction="#onValidaCheckInClick"/>
+                        </HBox>
+                        <Label fx:id="checkInEsitoLabel" wrapText="true"/>
+                    </VBox>
+                </Tab>
+
+                <Tab text="Comunicazioni Globali">
+                    <VBox spacing="10" styleClass="card" maxWidth="620">
+                        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                        <Label text="Invia Avviso Operativo agli Studenti" styleClass="section-title"/>
+                        <HBox spacing="10">
+                            <TextField fx:id="comAulaField" promptText="Codice aula (vuoto = tutte le sedi)"
+                                       HBox.hgrow="ALWAYS"/>
+                            <ComboBox fx:id="comTipoCombo" prefWidth="140"/>
+                        </HBox>
+                        <TextField fx:id="comOggettoField" promptText="Oggetto della comunicazione"/>
+                        <TextArea fx:id="comTestoArea" promptText="Testo del messaggio..." prefRowCount="5"/>
+                        <Button text="Pubblica e Invia Email" styleClass="primary-button"
+                                onAction="#onInviaComunicazioneClick"/>
+                    </VBox>
+                </Tab>
+            </TabPane>
+            <Label fx:id="statusLabel" wrapText="true"/>
+        </VBox>
+    </center>
+</BorderPane>

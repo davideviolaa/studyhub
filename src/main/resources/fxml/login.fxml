@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="it.studyhub.boundary.view.javafx.FXLoginView"
+           prefWidth="900" prefHeight="620">
+    <padding>
+        <Insets top="32" right="32" bottom="32" left="32"/>
+    </padding>
+    <VBox maxWidth="440" spacing="14" styleClass="card">
+        <Label text="Accedi a StudyHub" styleClass="page-title"/>
+        <Label text="Prenota il tuo spazio studio in universita'." styleClass="subtitle"/>
+
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Accedi">
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="14" right="4" bottom="8" left="4"/>
+                    </padding>
+                    <Label text="Email istituzionale"/>
+                    <TextField fx:id="emailField" promptText="mario.rossi@uniroma2.it"/>
+                    <Label text="Password"/>
+                    <PasswordField fx:id="passwordField" promptText="Inserisci la password"/>
+                    <Button text="Accedi" maxWidth="Infinity" styleClass="primary-button"
+                            onAction="#onAccediClick"/>
+                    <Label fx:id="feedbackLabel" wrapText="true"/>
+                </VBox>
+            </Tab>
+            <Tab text="Registrati come Studente">
+                <VBox spacing="8">
+                    <padding>
+                        <Insets top="12" right="4" bottom="8" left="4"/>
+                    </padding>
+                    <TextField fx:id="regNomeField" promptText="Nome"/>
+                    <TextField fx:id="regCognomeField" promptText="Cognome"/>
+                    <TextField fx:id="regEmailField" promptText="Email istituzionale"/>
+                    <PasswordField fx:id="regPasswordField" promptText="Password (min 6 caratteri)"/>
+                    <TextField fx:id="regMatricolaField" promptText="Matricola universitaria"/>
+                    <TextField fx:id="regUniversitaField" promptText="Universita' (es. Tor Vergata)"/>
+                    <Button text="Crea Account Studente" maxWidth="Infinity" styleClass="primary-button"
+                            onAction="#onRegistratiClick"/>
+                    <Label fx:id="regFeedbackLabel" wrapText="true"/>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </VBox>
+</StackPane>
