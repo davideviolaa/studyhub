@@ -35,5 +35,6 @@ out/
 .DS_Store
 Thumbs.db
 
-# Configurazione locale con credenziali DB
+# Configurazione locale con credenziali DB e file CSV generati a runtime
 src/main/resources/config.properties
+data/*.csv

@@ -37,6 +37,7 @@ public final class Main {
         applyCommandLineOverrides(args);
         AppContext context = AppContext.getInstance();
         context.initializeFromConfig();
+        context.seedFileSystemIfEmpty();
 
         UiMode uiMode = AppConfig.getInstance().getUiMode();
         if (uiMode == UiMode.CLI) {

@@ -7,6 +7,9 @@ import it.studyhub.boundary.view.factory.ViewFactory;
 import it.studyhub.config.AppConfig;
 import it.studyhub.config.PersistenceMode;
 import it.studyhub.config.UiMode;
+import it.studyhub.model.dao.AulaStudioDAO;
+import it.studyhub.model.dao.UtenteDAO;
+import it.studyhub.model.dao.demo.DemoDataSeeder;
 import it.studyhub.model.dao.factory.DAOFactory;
 import it.studyhub.observer.EmailNotificaObserver;
 import it.studyhub.observer.GestoreMonitorObserver;
@@ -64,6 +67,23 @@ public final class AppContext {
     public void initializeFromConfig() {
         AppConfig config = AppConfig.getInstance();
         initialize(config.getPersistenceMode(), config.getUiMode());
+    }
+
+    /**
+     * In modalita' FILESYSTEM popola l'archivio CSV con i dati iniziali una sola volta
+     * qualora la directory dati risulti ancora vuota, garantendo la disponibilita'
+     * degli account Gestore, delle aule e dei codici sconto fin dal primo avvio.
+     */
+    public void seedFileSystemIfEmpty() {
+        if (AppConfig.getInstance().getPersistenceMode() != PersistenceMode.FILESYSTEM) {
+            return;
+        }
+        DAOFactory factory = DAOFactory.getInstance();
+        UtenteDAO utenteDAO = factory.createUtenteDAO();
+        AulaStudioDAO aulaDAO = factory.createAulaStudioDAO();
+        if (utenteDAO.findAllStudenti().isEmpty() && aulaDAO.findAllAttive().isEmpty()) {
+            DemoDataSeeder.seed(utenteDAO, aulaDAO, factory.createCodiceScontoDAO());
+        }
     }
 
     public void shutdown() {

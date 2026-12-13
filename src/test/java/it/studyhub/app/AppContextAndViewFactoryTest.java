@@ -16,11 +16,16 @@ import it.studyhub.boundary.view.javafx.FxSceneManager;
 import it.studyhub.config.AppConfig;
 import it.studyhub.config.PersistenceMode;
 import it.studyhub.config.UiMode;
+import it.studyhub.model.dao.factory.DAOFactory;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -84,5 +89,24 @@ class AppContextAndViewFactoryTest {
         assertNull(ctx.getSessioneCorrente());
 
         assertDoesNotThrow(() -> FxSceneManager.loadScene(null, "/fxml/login.fxml", new Object(), "Test"));
+    }
+
+    @Test
+    void seedFileSystemIfEmptyPopolaUnaSolaVoltaSoloInModalitaFileSystem(@TempDir Path tempDir) {
+        AppContext ctx = AppContext.getInstance();
+        ctx.initialize(PersistenceMode.DEMO, UiMode.CLI);
+        ctx.seedFileSystemIfEmpty();
+
+        AppConfig.getInstance().setFsDataDir(tempDir.toString());
+        ctx.initialize(PersistenceMode.FILESYSTEM, UiMode.CLI);
+        ctx.seedFileSystemIfEmpty();
+
+        DAOFactory factory = DAOFactory.getInstance();
+        assertEquals(2, factory.createAulaStudioDAO().findAllAttive().size());
+        assertNotNull(factory.createUtenteDAO().findByEmail("laura.bianchi@studyhub.it"));
+
+        factory.createCodiceScontoDAO().markAsUsed("STUDY2");
+        ctx.seedFileSystemIfEmpty();
+        assertFalse(factory.createCodiceScontoDAO().findByCodice("STUDY2").isUtilizzabile());
     }
 }
