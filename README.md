@@ -34,7 +34,7 @@ Design Pattern GoF implementati:
 - **Abstract Factory + Singleton (View)** — `ViewFactory` (`JavaFXViewFactory`, `CliViewFactory`) per supportare in modo intercambiabile GUI JavaFX (FXML + CSS) e CLI.
 - **Singleton** — `DBConnectionManager` (connessione JDBC centralizzata) e `SessionManager` (registro thread-safe di istanze `Sessione` non-Singleton per supporto multi-utente).
 - **Decorator** — `PrenotazioneComponent`, `PrenotazioneBase`, `ServizioExtraFissoDecorator`, `ServizioExtraOrarioDecorator`, `CodiceScontoDecorator` per il calcolo dinamico dell'importo.
-- **Observer (Pull Model Thread-Safe)** — `PrenotazioneEventManager` (`<<Singleton>>`), `EmailNotificaObserver` (con coda di accodamento per estensione `11a`) e `GestoreMonitorObserver`.
+- **Observer (Pull Model Thread-Safe)** — `PrenotazioneEventManager` (`<<Singleton>>`), `EmailNotificaObserver` (con coda di accodamento per estensione `10a`) e `GestoreMonitorObserver`.
 
 ---
 
@@ -82,5 +82,5 @@ db.password=LA_TUA_PASSWORD
 mvn clean verify
 ```
 
-- **JUnit 5:** 16 suite, 73 test di unità e integrazione (inclusi test JDBC su H2 in `MODE=MySQL` su `database/schema.sql` e `database/seed.sql`, test FileSystem CSV su `@TempDir`, test CLI end-to-end e test viste JavaFX).
+- **JUnit 5:** 16 suite, 76 test di unità e integrazione (inclusi test JDBC su H2 in `MODE=MySQL` su `database/schema.sql` e `database/seed.sql`, test FileSystem CSV su `@TempDir`, test CLI end-to-end e test viste JavaFX).
 - **JaCoCo & SonarCloud:** analisi automatizzata via GitHub Actions (`.github/workflows/build.yml`) con Quality Gate attivo (0 issues, copertura combinata > 85%).

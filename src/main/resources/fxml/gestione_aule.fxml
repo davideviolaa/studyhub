@@ -41,7 +41,7 @@
                             <Button text="Disattiva Aula Selezionata" styleClass="danger-button"
                                     onAction="#onDisattivaAulaClick"/>
                         </VBox>
-                        <VBox spacing="10" styleClass="card" prefWidth="440">
+                        <VBox spacing="10" styleClass="card" prefWidth="500">
                             <Label text="Crea Nuova Aula" styleClass="section-title"/>
                             <HBox spacing="8">
                                 <TextField fx:id="codiceAulaField" promptText="Codice (es. AULA-EUR)"/>
@@ -51,25 +51,25 @@
                             <HBox spacing="8">
                                 <TextField fx:id="capienzaField" promptText="Capienza"/>
                                 <TextField fx:id="tariffaField" promptText="Tariffa EUR/h"/>
-                                <Button text="Crea Aula" styleClass="primary-button" onAction="#onCreaAulaClick"/>
+                                <Button text="Crea Aula" minWidth="-Infinity" styleClass="primary-button" onAction="#onCreaAulaClick"/>
                             </HBox>
                             <Label text="Configura Postazione / Fascia / Extra su Aula Selezionata" styleClass="section-title"/>
                             <HBox spacing="8">
                                 <TextField fx:id="postazioneCodiceField" promptText="Cod. Posto"/>
                                 <TextField fx:id="postazioneZonaField" promptText="Zona" HBox.hgrow="ALWAYS"/>
-                                <Button text="+ Posto" styleClass="secondary-button" onAction="#onAggiungiPostazioneClick"/>
+                                <Button text="+ Posto" minWidth="-Infinity" styleClass="secondary-button" onAction="#onAggiungiPostazioneClick"/>
                             </HBox>
                             <HBox spacing="8">
                                 <TextField fx:id="fasciaInizioField" promptText="Inizio HH:mm"/>
                                 <TextField fx:id="fasciaFineField" promptText="Fine HH:mm"/>
-                                <Button text="+ Fascia" styleClass="secondary-button" onAction="#onAggiungiFasciaClick"/>
+                                <Button text="+ Fascia" minWidth="-Infinity" styleClass="secondary-button" onAction="#onAggiungiFasciaClick"/>
                             </HBox>
                             <HBox spacing="8">
-                                <TextField fx:id="extraCodiceField" promptText="Cod. Extra" prefWidth="90"/>
+                                <TextField fx:id="extraCodiceField" promptText="Cod. Extra" prefWidth="86"/>
                                 <TextField fx:id="extraNomeField" promptText="Nome" HBox.hgrow="ALWAYS"/>
-                                <TextField fx:id="extraCostoField" promptText="EUR" prefWidth="65"/>
-                                <ComboBox fx:id="extraTipoCombo" prefWidth="95"/>
-                                <Button text="+ Extra" styleClass="secondary-button" onAction="#onAggiungiExtraClick"/>
+                                <TextField fx:id="extraCostoField" promptText="EUR" prefWidth="60"/>
+                                <ComboBox fx:id="extraTipoCombo" prefWidth="96"/>
+                                <Button text="+ Extra" minWidth="-Infinity" styleClass="secondary-button" onAction="#onAggiungiExtraClick"/>
                             </HBox>
                         </VBox>
                     </HBox>
